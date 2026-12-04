@@ -81,7 +81,7 @@ npm run dev
 
 <div align="center">
 
-**Built for CSE309 · 2026**
+**Built for People who are new in Bangladesh · 2026**
 
 <sub>Made with ❤️ for the heritage of Bengal</sub>
 

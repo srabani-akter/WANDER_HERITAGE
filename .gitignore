@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Windows / macOS
+Thumbs.db
+.DS_Store
+
+# Kept on this PC only
+README_PRIVATE.md
+_backup/
+_original_project/

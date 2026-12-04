@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Trip Suggestions — Wander &amp; Heritage</title>
+  <meta name="description" content="Get personalized Bangladesh heritage and tourism recommendations powered by AI and verified destination records.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- Hero Header -->
+    <section class="ai-hero-banner">
+      <div class="container">
+        <span class="eyebrow" data-i18n="aiSuggestions.eyebrow">Personalized Trip Intelligence</span>
+        <h1 data-i18n="aiSuggestions.title">AI Trip Suggestions &amp; Itinerary Builder</h1>
+        <p class="lead" style="max-width:760px;" data-i18n="aiSuggestions.lead">
+          Tell us your starting division, budget in Bangladeshi Taka (৳), trip length, group size, and interests. Recommendations are validated strictly against our real destination database.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Form + Results Section -->
+    <section class="container" style="padding-top:var(--space-2xl); padding-bottom:var(--space-3xl);">
+      <form id="aiSuggestionForm" class="card card-pad stack" style="gap:var(--space-lg); margin-bottom:var(--space-2xl);" novalidate>
+        <div class="row between">
+          <h2 style="font-size:1.5rem; margin-bottom:0;" data-i18n="aiSuggestions.formTitle">Tell Us About Your Trip</h2>
+          <span class="badge badge-verified" data-i18n="common.verified">Verified</span>
+        </div>
+
+        <!-- Primary Inputs -->
+        <div class="ai-form-grid">
+          <div>
+            <label for="aiStartDivision" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.startDivision">Starting Division</label>
+            <select id="aiStartDivision" class="input-select btn-block" required></select>
+            <div id="errStartDivision" class="field-error-msg"></div>
+          </div>
+
+          <div>
+            <label for="aiBudget" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.totalBudget">Total Budget (BDT ৳)</label>
+            <input type="number" id="aiBudget" class="input-text btn-block" min="500" step="100" value="15000" data-i18n-placeholder="aiSuggestions.budgetPlaceholder" placeholder="e.g. 15000" required>
+            <div id="errBudget" class="field-error-msg"></div>
+          </div>
+
+          <div>
+            <label for="aiDuration" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.durationDays">Trip Duration (1–14 Days)</label>
+            <input type="number" id="aiDuration" class="input-text btn-block" min="1" max="14" value="3" required>
+            <div id="errDuration" class="field-error-msg"></div>
+          </div>
+
+          <div>
+            <label for="aiVisitors" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.visitorsCount">Number of Visitors</label>
+            <input type="number" id="aiVisitors" class="input-text btn-block" min="1" max="50" value="2" required>
+            <div id="errVisitors" class="field-error-msg"></div>
+          </div>
+
+          <div>
+            <label for="aiCategory" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.destCategory">Destination Category</label>
+            <select id="aiCategory" class="input-select btn-block"></select>
+          </div>
+        </div>
+
+        <!-- Multi-select Interests -->
+        <div>
+          <span class="small" style="font-weight:600; display:block; margin-bottom:8px;" data-i18n="aiSuggestions.interestsLabel">Your Interests</span>
+          <div id="aiInterestsGrid" class="ai-interests-grid"></div>
+        </div>
+
+        <!-- Optional Preferences -->
+        <div style="padding-top:var(--space-md); border-top:1px solid var(--color-border-subtle);">
+          <div class="small muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;" data-i18n="aiSuggestions.optionalTitle">Optional Preferences</div>
+          <div class="ai-form-grid">
+            <div>
+              <label for="aiTravelStyle" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.travelStyle">Preferred Travel Style</label>
+              <select id="aiTravelStyle" class="input-select btn-block"></select>
+            </div>
+
+            <div>
+              <label for="aiPreferredDivision" class="small" style="font-weight:600; display:block; margin-bottom:6px;" data-i18n="aiSuggestions.preferredDivision">Preferred Destination Division (Optional)</label>
+              <select id="aiPreferredDivision" class="input-select btn-block"></select>
+            </div>
+
+            <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <label class="row" style="gap:10px; cursor:pointer; font-size:0.92rem; font-weight:500;">
+                <input type="checkbox" id="aiBudgetStay" style="width:18px; height:18px; accent-color:var(--color-primary);">
+                <span data-i18n="aiSuggestions.budgetStayLabel">Prefer budget-friendly accommodation options</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row between" style="padding-top:8px;">
+          <span class="small muted" data-i18n="common.estimateNote">Planning estimate only (BDT ৳) — verify local rates before booking.</span>
+          <button type="submit" id="aiSubmitBtn" class="btn btn-primary btn-lg" data-i18n="aiSuggestions.submitBtn">Generate Personalized Suggestions</button>
+        </div>
+      </form>
+
+      <!-- Results Region -->
+      <section id="aiResultsSection" aria-live="polite"></section>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script type="module" src="js/pages/ai-suggestions.js"></script>
+</body>
+</html>

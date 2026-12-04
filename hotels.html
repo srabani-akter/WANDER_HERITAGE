@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels &amp; Eco-Lodges — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="hotels.eyebrow">Curated Accommodations</span>
+        <h1 data-i18n="hotels.title">Eco-Resorts, Lodges &amp; Heritage Stays</h1>
+        <p class="lead" style="max-width:740px;" data-i18n="hotels.lead">
+          Find authentic accommodations linked to Bangladesh's primary travel destinations. Enjoy oceanfront balconies, mist-swirled mountain cottages, or restored historic townhouses.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input type="text" id="hotelSearchInput" class="input-text" data-i18n-placeholder="hotels.searchPlaceholder" placeholder="Search by name, area or amenity..." style="min-width:240px;">
+
+          <select id="hotelSectorSelect" class="input-select">
+            <option value="" data-i18n="common.allSectors">All Tourism Sectors</option>
+            <option value="sea-coastal">🌊 Sea &amp; Coastal</option>
+            <option value="hill-nature">⛰️ Hill Tracts &amp; Nature</option>
+            <option value="historical-heritage">🏛️ Historical &amp; Heritage</option>
+          </select>
+
+          <select id="hotelDivisionSelect" class="input-select">
+            <option value="" data-i18n="common.allDivisions">All Divisions</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Sylhet">Sylhet</option>
+          </select>
+
+          <select id="hotelMaxPriceSelect" class="input-select">
+            <option value="" data-i18n="common.anyBudget">Any Budget</option>
+            <option value="4000">Under ৳4,000 / night</option>
+            <option value="8000">Under ৳8,000 / night</option>
+            <option value="15000">Under ৳15,000 / night</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div id="hotelsCount" class="small muted" style="font-weight:600;">Loading stays...</div>
+        </div>
+      </div>
+
+      <!-- Hotels Grid -->
+      <div id="hotelsGrid" class="grid-cards">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Reservation Modal -->
+  <div id="hotelBookingModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 style="color:var(--color-primary); font-family:var(--font-serif); margin-bottom:2px;">Reserve Room</h3>
+          <div id="modalHotelSubtitle" class="small muted">Hotel Details</div>
+        </div>
+        <button id="closeHotelModalBtn" class="icon-btn">&times;</button>
+      </div>
+
+      <form id="hotelBookingForm" class="modal-body stack">
+        <input type="hidden" id="modalHotelId">
+
+        <div class="row" style="gap:14px; background:var(--color-surface-alt); padding:14px; border-radius:var(--radius-md);">
+          <img id="modalHotelImg" src="" alt="Hotel" style="width:72px; height:54px; border-radius:var(--radius-sm); object-fit:cover;">
+          <div>
+            <strong id="modalHotelName" style="color:var(--color-primary);">Hotel Name</strong>
+            <div id="modalHotelLoc" class="small muted">Location</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Select Room Type</label>
+          <select id="modalRoomTypeSelect" class="input-select btn-block" required>
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Check-In Date</label>
+            <input type="date" id="bookCheckIn" class="input-text btn-block" required>
+          </div>
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Check-Out Date</label>
+            <input type="date" id="bookCheckOut" class="input-text btn-block" required>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Rooms</label>
+            <input type="number" id="bookRooms" class="input-text btn-block" min="1" max="10" value="1" required>
+          </div>
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Guests</label>
+            <input type="number" id="bookGuests" class="input-text btn-block" min="1" max="20" value="2" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Guest Contact Phone</label>
+          <input type="tel" id="bookGuestPhone" class="input-text btn-block" placeholder="+880 1XXX XXXXXX" required>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Special Requests</label>
+          <textarea id="bookHotelNotes" class="input-text btn-block" rows="2" placeholder="High floor, early arrival, extra bed, etc."></textarea>
+        </div>
+
+        <!-- Live Price Calculation Box -->
+        <div class="card card-pad" style="background:var(--color-primary-soft); border-color:var(--color-primary); padding:14px 18px;">
+          <div class="row between">
+            <span>Estimated Total:</span>
+            <strong id="modalHotelTotal" style="color:var(--color-primary); font-size:1.25rem;">৳0</strong>
+          </div>
+          <div id="modalNightsHint" class="small muted" style="margin-top:4px;">Choose dates to calculate nights.</div>
+          <div class="small" style="margin-top:8px; color:var(--color-text-faint); border-top:1px dashed var(--color-border); padding-top:6px;">
+            ℹ️ <em>Reservation Request:</em> Direct payment gateway integration (SSLCommerz/bKash/Visa) is an external production requirement. No upfront card payment is taken here.
+          </div>
+        </div>
+
+        <div class="modal-footer" style="padding:0; border:none; margin-top:8px;">
+          <button type="button" id="cancelHotelModalBtn" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm Reservation Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reservation Confirmation Dialog -->
+  <div id="hotelConfirmModal" class="modal-backdrop">
+    <div class="modal-dialog center" style="max-width:460px; padding:32px 24px;">
+      <div style="width:60px; height:60px; border-radius:50%; background:var(--color-success-soft); color:var(--color-success); display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 style="margin-bottom:8px;">Reservation Request Submitted</h3>
+      <p class="small muted" style="margin-bottom:14px;">
+        Your reservation request has been dispatched to the property with status <strong>Pending</strong>.
+      </p>
+      <div class="card card-pad" style="background:var(--color-surface-alt); text-align:left; margin-bottom:18px; font-size:0.88rem;">
+        <div>Booking Reference: <strong id="confirmHotelRefId" class="mono"></strong></div>
+        <div>Property: <strong id="confirmHotelName"></strong></div>
+        <div>Room: <strong id="confirmRoomName"></strong></div>
+        <div>Total Amount: <strong id="confirmHotelTotal"></strong></div>
+      </div>
+      <div class="row center" style="gap:10px;">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">View in My Dashboard</a>
+        <button id="closeHotelConfirmBtn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { HOTELS, searchHotels, getHotelById } from './js/data/hotels.js';
+    import { createBooking } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, t } from './js/services/i18n.js';
+    import { getFirestoreApi, escapeDeep, describeFirebaseError } from './js/firebase-live.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('hotels.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+
+      const user = getCurrentUser();
+      const urlParams = new URLSearchParams(window.location.search);
+      const preselectedHotelId = urlParams.get('hotel');
+
+      let filterState = {
+        query: '',
+        sector: '',
+        division: '',
+        maxPrice: null
+      };
+
+      // Firestore hotels (null = not available or empty → use the sample list as before)
+      let liveHotels = null;
+      const allHotels = () => liveHotels || HOTELS;
+      const findHotel = (id) => liveHotels
+        ? liveHotels.find(h => h.id.toLowerCase() === String(id).toLowerCase()) || null
+        : getHotelById(id);
+      // Same filter rules as searchHotels() in js/data/hotels.js, applied to the live list
+      const findHotels = (f) => {
+        if (!liveHotels) return searchHotels(f);
+        const q = (f.query || '').trim().toLowerCase();
+        return liveHotels.filter(h => {
+          if (f.sector && h.sector !== f.sector) return false;
+          if (f.division && h.division.toLowerCase() !== f.division.toLowerCase()) return false;
+          if (f.maxPrice && h.minPrice > Number(f.maxPrice)) return false;
+          if (!q) return true;
+          return h.name.toLowerCase().includes(q) || h.area.toLowerCase().includes(q) ||
+            h.summary.toLowerCase().includes(q) || h.amenities.some(a => String(a).toLowerCase().includes(q));
+        });
+      };
+      // Fills missing fields so a hotel edited in the console can't break the page
+      const normalizeHotel = (h) => ({
+        ...h,
+        name: h.name || 'Unnamed stay', type: h.type || '', area: h.area || '',
+        district: h.district || '', division: h.division || '', summary: h.summary || '',
+        priceHint: h.priceHint || '', minPrice: Number(h.minPrice) || 0,
+        rating: h.rating ?? '–', reviewCount: h.reviewCount ?? 0,
+        amenities: Array.isArray(h.amenities) ? h.amenities : [],
+        images: Array.isArray(h.images) && h.images.length ? h.images
+          : [{ src: '/images/hotels/hotel-room-1.jpg', alt: h.name || 'Hotel' }],
+        roomTypes: Array.isArray(h.roomTypes) && h.roomTypes.length ? h.roomTypes
+          : [{ name: 'Standard Room', price: Number(h.minPrice) || 0, capacity: '2 Adults', bed: '' }],
+      });
+
+      const renderHotels = () => {
+        const lang = getLanguage();
+        applyDomTranslations(lang);
+        const filtered = findHotels(filterState);
+        const grid = document.getElementById('hotelsGrid');
+        const count = document.getElementById('hotelsCount');
+
+        count.textContent = lang === 'bn'
+          ? `মোট ${allHotels().length}টি আবাসনের মধ্যে ${filtered.length}টি দেখানো হচ্ছে`
+          : `Showing ${filtered.length} of ${allHotels().length} curated stays`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="card card-pad center" style="grid-column:1/-1; padding:48px;">
+              <h3>${t('hotels.emptyTitle', lang)}</h3>
+              <p class="muted">${t('hotels.emptyDesc', lang)}</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = (liveHotels ? filtered.map(escapeDeep) : filtered).map(h => `
+          <div class="card">
+            <div class="hotel-card-media">
+              <img src="${h.images[0].src}" alt="${getLocalizedName(h, lang)}" loading="lazy" width="800" height="500" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.opacity='0.25'">
+              <div class="hotel-price-badge">${h.priceHint.split('/')[0]}</div>
+            </div>
+            <div class="card-pad" style="flex:1; display:flex; flex-direction:column;">
+              <div class="row between" style="margin-bottom:4px;">
+                <span class="small muted" style="font-weight:600; text-transform:uppercase;">${h.type}</span>
+                <span class="badge badge-gold">⭐ ${h.rating} (${h.reviewCount})</span>
+              </div>
+              <h3 style="font-size:1.3rem; margin-bottom:4px;">${getLocalizedName(h, lang)}</h3>
+              <div class="small muted" style="margin-bottom:10px;">📍 ${h.area}, ${h.district}</div>
+              <p class="small" style="margin-bottom:14px; line-height:1.5;">${h.summary}</p>
+
+              <div class="small" style="margin-bottom:14px;">
+                <strong>${t('hotels.amenities', lang)}</strong><br>
+                <div class="row" style="gap:6px; margin-top:4px;">
+                  ${h.amenities.slice(0, 4).map(a => `<span class="badge" style="background:var(--color-surface-alt); font-size:0.75rem;">${a}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="row between" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--color-border-subtle);">
+                <div>
+                  <div class="small muted">${t('hotels.startingFrom', lang)}</div>
+                  <strong style="color:var(--color-primary); font-size:1.15rem;">৳${h.minPrice.toLocaleString()}</strong>
+                  <span class="small muted"> ${t('common.perNight', lang)}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" data-reserve-hotel="${h.id}">${t('common.reserveRoom', lang)}</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      window.addEventListener('wh:langchange', renderHotels);
+
+      // Listeners
+      document.getElementById('hotelSearchInput').addEventListener('input', (e) => {
+        filterState.query = e.target.value;
+        renderHotels();
+      });
+
+      document.getElementById('hotelSectorSelect').addEventListener('change', (e) => {
+        filterState.sector = e.target.value;
+        renderHotels();
+      });
+
+      document.getElementById('hotelDivisionSelect').addEventListener('change', (e) => {
+        filterState.division = e.target.value;
+        renderHotels();
+      });
+
+      document.getElementById('hotelMaxPriceSelect').addEventListener('change', (e) => {
+        filterState.maxPrice = e.target.value || null;
+        renderHotels();
+      });
+
+      // Modal Handling
+      const modal = document.getElementById('hotelBookingModal');
+      const confirmModal = document.getElementById('hotelConfirmModal');
+      const closeBtn = document.getElementById('closeHotelModalBtn');
+      const cancelBtn = document.getElementById('cancelHotelModalBtn');
+      const closeConfirmBtn = document.getElementById('closeHotelConfirmBtn');
+      const form = document.getElementById('hotelBookingForm');
+
+      let currentSelectedHotel = null;
+
+      const openHotelModal = (hotelId) => {
+        const hotel = findHotel(hotelId);
+        if (!hotel) return;
+        currentSelectedHotel = hotel;
+
+        document.getElementById('modalHotelId').value = hotel.id;
+        document.getElementById('modalHotelImg').src = hotel.images[0].src;
+        document.getElementById('modalHotelName').textContent = hotel.name;
+        document.getElementById('modalHotelLoc').textContent = `${hotel.type} • ${hotel.area}`;
+
+        // Populate room types
+        const roomSelect = document.getElementById('modalRoomTypeSelect');
+        roomSelect.innerHTML = hotel.roomTypes.map((r, i) => `
+          <option value="${i}" data-price="${r.price}">${r.name} — ৳${r.price.toLocaleString()} / night (${r.capacity})</option>
+        `).join('');
+
+        if (user && user.phone) document.getElementById('bookGuestPhone').value = user.phone;
+
+        // Dates
+        const checkIn = new Date();
+        checkIn.setDate(checkIn.getDate() + 1);
+        const checkOut = new Date();
+        checkOut.setDate(checkOut.getDate() + 3);
+
+        const inStr = checkIn.toISOString().split('T')[0];
+        const outStr = checkOut.toISOString().split('T')[0];
+
+        document.getElementById('bookCheckIn').min = new Date().toISOString().split('T')[0];
+        document.getElementById('bookCheckIn').value = inStr;
+        document.getElementById('bookCheckOut').min = inStr;
+        document.getElementById('bookCheckOut').value = outStr;
+
+        calculateHotelTotal();
+        modal.classList.add('open');
+      };
+
+      const calculateHotelTotal = () => {
+        if (!currentSelectedHotel) return 0;
+        const checkIn = document.getElementById('bookCheckIn').value;
+        const checkOut = document.getElementById('bookCheckOut').value;
+        const rooms = Number(document.getElementById('bookRooms').value) || 1;
+        const roomIdx = Number(document.getElementById('modalRoomTypeSelect').value) || 0;
+        const roomPrice = currentSelectedHotel.roomTypes[roomIdx]?.price || currentSelectedHotel.minPrice;
+
+        if (checkIn && checkOut && checkOut > checkIn) {
+          const d1 = new Date(checkIn);
+          const d2 = new Date(checkOut);
+          const nights = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+          const total = nights * rooms * roomPrice;
+
+          document.getElementById('modalHotelTotal').textContent = `৳${total.toLocaleString()}`;
+          document.getElementById('modalNightsHint').textContent = `${nights} night(s) × ${rooms} room(s) @ ৳${roomPrice.toLocaleString()} / night.`;
+          return total;
+        }
+        return roomPrice;
+      };
+
+      document.getElementById('bookCheckIn').addEventListener('change', (e) => {
+        document.getElementById('bookCheckOut').min = e.target.value;
+        calculateHotelTotal();
+      });
+      document.getElementById('bookCheckOut').addEventListener('change', calculateHotelTotal);
+      document.getElementById('bookRooms').addEventListener('input', calculateHotelTotal);
+      document.getElementById('modalRoomTypeSelect').addEventListener('change', calculateHotelTotal);
+
+      const closeModal = () => modal.classList.remove('open');
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      closeConfirmBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reserve-hotel]');
+        if (btn) {
+          const hId = btn.getAttribute('data-reserve-hotel');
+          openHotelModal(hId);
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const hotel = currentSelectedHotel;
+        const checkIn = document.getElementById('bookCheckIn').value;
+        const checkOut = document.getElementById('bookCheckOut').value;
+        const rooms = Number(document.getElementById('bookRooms').value);
+        const guests = Number(document.getElementById('bookGuests').value);
+        const phone = document.getElementById('bookGuestPhone').value.trim();
+        const notes = document.getElementById('bookHotelNotes').value.trim();
+        const roomIdx = Number(document.getElementById('modalRoomTypeSelect').value);
+        const room = hotel.roomTypes[roomIdx];
+        const total = calculateHotelTotal();
+
+        const bookingRecord = createBooking({
+          type: 'hotel',
+          targetId: hotel.id,
+          targetName: hotel.name,
+          roomName: room.name,
+          userEmail: user?.email || 'traveler@wanderheritage.bd',
+          userName: user?.name || 'Traveler',
+          userPhone: phone,
+          startDate: checkIn,
+          endDate: checkOut,
+          visitors: guests,
+          rooms,
+          totalEstimate: total,
+          specialRequests: notes
+        });
+
+        closeModal();
+
+        document.getElementById('confirmHotelRefId').textContent = bookingRecord.id;
+        document.getElementById('confirmHotelName').textContent = hotel.name;
+        document.getElementById('confirmRoomName').textContent = `${room.name} (${rooms} room)`;
+        document.getElementById('confirmHotelTotal').textContent = `৳${total.toLocaleString()}`;
+        confirmModal.classList.add('open');
+      });
+
+      renderHotels();
+
+      if (preselectedHotelId) {
+        openHotelModal(preselectedHotelId);
+      }
+
+      // REALTIME: switch to Firestore hotels when available and not empty.
+      getFirestoreApi().then((api) => {
+        if (!api) return;
+        api.watchHotels(
+          (hotels) => { liveHotels = hotels.length ? hotels.map(normalizeHotel) : null; renderHotels(); },
+          (err) => {
+            console.warn('[Firebase] Hotels:', describeFirebaseError(err));
+            liveHotels = null;
+            renderHotels();
+          },
+        );
+      });
+    });
+  </script>
+</body>
+</html>

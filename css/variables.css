@@ -1,0 +1,187 @@
+/* =========================================================
+   Wander & Heritage — Design Tokens (Light Default + Dark Mode)
+   Light Identity: Terracotta #C4513A | Beige #F7EFE8 | Surface #FFFFFF
+   Dark Identity:  Warm Espresso #171412 | Surface #211D1A | Ivory #F2EAE3
+   ========================================================= */
+
+:root {
+  /* ── NEW PRIMARY PALETTE (LIGHT DEFAULT) ───────────────── */
+  --primary:        #C4513A;
+  --bg:             #F7EFE8;
+  --surface:        #FFFFFF;
+  --text:           #2B2B2B;
+  --text-muted:     #5E5752;
+  --placeholder:    #6D6660;
+  --border:         #DED5CC;
+  --overlay-dark:   rgba(43, 43, 43, 0.72);
+  --header-bg:      rgba(247, 239, 232, 0.94);
+  --drawer-bg:      rgba(247, 239, 232, 0.98);
+  --hero-gradient:  radial-gradient(circle at 80% 20%, #F5E5E2 0%, var(--color-bg) 60%);
+  --footer-bg:      #2B2B2B;
+
+  /* ── BRAND CORE (backward-compat aliases) ──────────────── */
+  --color-primary:        #C4513A;
+  --color-primary-hover:  #A83D2A;
+  --color-primary-light:  #D6624D;
+  --color-primary-dark:   #8C2E1E;
+  --color-primary-soft:   #F5E5E2;
+
+  --color-accent:         #C4513A;
+  --color-accent-hover:   #A83D2A;
+  --color-accent-soft:    #F5E5E2;
+
+  --color-gold:           #C6A66B;
+  --color-gold-soft:      #F7F2E8;
+  --color-gold-text:      #8A6B14;
+
+  /* ── SURFACES & BACKGROUNDS ────────────────────────────── */
+  --color-bg:             #F7EFE8;
+  --color-surface:        #FFFFFF;
+  --color-surface-alt:    #F2EBE3;
+  --color-surface-hover:  #FBF8F5;
+
+  /* ── TEXT & TYPOGRAPHY ─────────────────────────────────── */
+  --color-text:           #2B2B2B;
+  --color-text-muted:     #5E5752;
+  --color-text-faint:     #6D6660;
+  --color-text-inverse:   #FFFFFF;
+
+  /* ── BORDERS & DIVIDERS ────────────────────────────────── */
+  --color-border:         #DED5CC;
+  --color-border-subtle:  #EBE4DB;
+  --color-border-strong:  #C9BEB4;
+
+  /* ── SECTOR IDENTITY ───────────────────────────────────── */
+  --sector-sea:           #1A6B85;
+  --sector-sea-soft:      #E5F3F7;
+  --sector-hill:          #2D7350;
+  --sector-hill-soft:     #E8F5ED;
+  --sector-heritage:      #C4513A;
+  --sector-heritage-soft: #F5E5E2;
+
+  /* ── ROLE BADGES ───────────────────────────────────────── */
+  --role-traveler:        #C4513A;
+  --role-researcher:      #8A4B9D;
+  --role-researcher-soft: #F3EAF7;
+  --role-guide:           #A86B14;
+  --role-admin:           #B3261E;
+
+  /* ── STATUS COLOURS ────────────────────────────────────── */
+  --color-success:        #2D7350;
+  --color-success-soft:   #DDEEE3;
+  --color-warning:        #A86B14;
+  --color-warning-soft:   #FAF0DC;
+  --color-danger:         #B3261E;
+  --color-danger-soft:    #FDE8E7;
+  --color-info:           #1A6B85;
+  --color-info-soft:      #E5F3F7;
+
+  /* ── TYPOGRAPHY FAMILIES ───────────────────────────────── */
+  --font-serif:    'Playfair Display', 'Noto Serif Bengali', Georgia, 'Times New Roman', serif;
+  --font-bn-serif: 'Noto Serif Bengali', 'Noto Sans Bengali', Georgia, serif;
+  --font-sans:     'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif;
+  --font-bn-sans:  'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:     ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* ── SPACING SCALE ─────────────────────────────────────── */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+  --space-3xl:  64px;
+
+  /* ── RADII ─────────────────────────────────────────────── */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 9999px;
+
+  /* ── SHADOWS ───────────────────────────────────────────── */
+  --shadow-sm:    0 2px 4px rgba(43, 43, 43, 0.04);
+  --shadow-card:  0 4px 16px rgba(43, 43, 43, 0.06), 0 1px 3px rgba(43, 43, 43, 0.04);
+  --shadow-hover: 0 12px 32px rgba(43, 43, 43, 0.12), 0 2px 6px rgba(43, 43, 43, 0.06);
+  --shadow-pop:   0 20px 48px rgba(196, 81, 58, 0.16);
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  --container-max:      1240px;
+  --nav-height:         74px;
+  --transition-fast:    0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal:  0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================================
+   DARK MODE PALETTE (Warm Charcoal-Espresso — No Pure Black)
+   ========================================================= */
+html[data-theme="dark"] {
+  --primary:        #E06D56;
+  --bg:             #171412;
+  --surface:        #211D1A;
+  --text:           #F2EAE3;
+  --text-muted:     #BFB5AC;
+  --placeholder:    #8E857D;
+  --border:         #38312B;
+  --overlay-dark:   rgba(18, 15, 13, 0.80);
+  --header-bg:      rgba(23, 20, 18, 0.94);
+  --drawer-bg:      rgba(23, 20, 18, 0.98);
+  --hero-gradient:  radial-gradient(circle at 80% 20%, #2C211D 0%, var(--color-bg) 65%);
+  --footer-bg:      #13100E;
+
+  --color-primary:        #E06D56;
+  --color-primary-hover:  #C4513A;
+  --color-primary-light:  #EE846F;
+  --color-primary-dark:   #9E3824;
+  --color-primary-soft:   rgba(224, 109, 86, 0.16);
+
+  --color-accent:         #E06D56;
+  --color-accent-hover:   #C4513A;
+  --color-accent-soft:    rgba(224, 109, 86, 0.16);
+
+  --color-gold:           #D9BA7F;
+  --color-gold-soft:      rgba(217, 186, 127, 0.15);
+  --color-gold-text:      #E6CC96;
+
+  --color-bg:             #171412;
+  --color-surface:        #211D1A;
+  --color-surface-alt:    #2A2521;
+  --color-surface-hover:  #332D28;
+
+  --color-text:           #F2EAE3;
+  --color-text-muted:     #BFB5AC;
+  --color-text-faint:     #948B83;
+  --color-text-inverse:   #FFFFFF;
+
+  --color-border:         #38312B;
+  --color-border-subtle:  #2E2823;
+  --color-border-strong:  #4C433B;
+
+  --sector-sea:           #5CB2CE;
+  --sector-sea-soft:      rgba(92, 178, 206, 0.16);
+  --sector-hill:          #5BB985;
+  --sector-hill-soft:     rgba(91, 185, 133, 0.16);
+  --sector-heritage:      #E06D56;
+  --sector-heritage-soft: rgba(224, 109, 86, 0.16);
+
+  --role-traveler:        #E06D56;
+  --role-researcher:      #C48ED6;
+  --role-researcher-soft: rgba(196, 142, 214, 0.16);
+  --role-guide:           #E3A94B;
+  --role-admin:           #F27D76;
+
+  --color-success:        #5BB985;
+  --color-success-soft:   rgba(91, 185, 133, 0.16);
+  --color-warning:        #E3A94B;
+  --color-warning-soft:   rgba(227, 169, 75, 0.16);
+  --color-danger:         #F27D76;
+  --color-danger-soft:    rgba(242, 125, 118, 0.16);
+  --color-info:           #5CB2CE;
+  --color-info-soft:      rgba(92, 178, 206, 0.16);
+
+  --shadow-sm:    0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-card:  0 4px 16px rgba(0, 0, 0, 0.30), 0 1px 3px rgba(0, 0, 0, 0.20);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-pop:   0 20px 48px rgba(0, 0, 0, 0.50);
+}

@@ -1,0 +1,301 @@
+{
+  "_comment": "TEMPORARY MOCK DATA — replace with GET /api/hotels. These are fictional SAMPLE hotels (sample: true). No real prices, ratings or distances. priceHint is null on purpose.",
+  "success": true,
+  "data": [
+    {
+      "id": "h-buriganga-guesthouse",
+      "name": "Riverside Heritage Guesthouse",
+      "sample": true,
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "area": "Old Dhaka",
+      "lat": 23.7105,
+      "lng": 90.4085,
+      "type": "Guesthouse",
+      "nearPlaces": [
+        "ahsan-manzil",
+        "star-mosque",
+        "lalbagh-fort",
+        "armenian-church",
+        "bara-katra"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Breakfast on request",
+        "Family rooms"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a small guesthouse within the lanes of Old Dhaka.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-1.jpg?v=2",
+          "alt": "Sample hotel room for Riverside Heritage Guesthouse",
+          "altBn": "Riverside Heritage Guesthouse-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-shahbagh-inn",
+      "name": "Shahbagh City Inn",
+      "sample": true,
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "area": "Shahbagh",
+      "lat": 23.738,
+      "lng": 90.396,
+      "type": "Hotel",
+      "nearPlaces": [
+        "curzon-hall",
+        "dhakeshwari-temple"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Restaurant",
+        "Airport pickup on request"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a mid-size city hotel near museums and the university area.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-2.jpg?v=2",
+          "alt": "Sample hotel room for Shahbagh City Inn",
+          "altBn": "Shahbagh City Inn-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-sonargaon-lodge",
+      "name": "Sonargaon Village Lodge",
+      "sample": true,
+      "division": "Dhaka",
+      "district": "Narayanganj",
+      "area": "Sonargaon",
+      "lat": 23.65,
+      "lng": 90.603,
+      "type": "Lodge",
+      "nearPlaces": [
+        "panam-city",
+        "sonargaon-folk-museum"
+      ],
+      "amenities": [
+        "Garden",
+        "Local meals",
+        "Parking"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a quiet lodge for exploring Panam City and the folk art museum.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-3.jpg?v=2",
+          "alt": "Sample hotel room for Sonargaon Village Lodge",
+          "altBn": "Sonargaon Village Lodge-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-bagerhat-rest",
+      "name": "Khalifatabad Rest House",
+      "sample": true,
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "area": "Bagerhat Sadar",
+      "lat": 22.665,
+      "lng": 89.79,
+      "type": "Guesthouse",
+      "nearPlaces": [
+        "sixty-dome-mosque",
+        "khan-jahan-mausoleum"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Bicycle hire on request"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — simple rooms for visitors to the Mosque City of Bagerhat.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-4.jpg?v=2",
+          "alt": "Sample hotel room for Khalifatabad Rest House",
+          "altBn": "Khalifatabad Rest House-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-paharpur-stay",
+      "name": "Paharpur Heritage Stay",
+      "sample": true,
+      "division": "Rajshahi",
+      "district": "Naogaon",
+      "area": "Badalgachhi",
+      "lat": 25.02,
+      "lng": 88.99,
+      "type": "Guesthouse",
+      "nearPlaces": [
+        "paharpur"
+      ],
+      "amenities": [
+        "Local meals",
+        "Parking"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a basic stay close to the Somapura Mahavihara ruins.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-1.jpg?v=2",
+          "alt": "Sample hotel room for Paharpur Heritage Stay",
+          "altBn": "Paharpur Heritage Stay-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-bogura-hotel",
+      "name": "Karatoya Hotel",
+      "sample": true,
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "area": "Bogura Sadar",
+      "lat": 24.848,
+      "lng": 89.372,
+      "type": "Hotel",
+      "nearPlaces": [
+        "mahasthangarh"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Restaurant",
+        "Family rooms"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a town hotel for day trips to Mahasthangarh.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-2.jpg?v=2",
+          "alt": "Sample hotel room for Karatoya Hotel",
+          "altBn": "Karatoya Hotel-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-rajshahi-residency",
+      "name": "Padma View Residency",
+      "sample": true,
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "area": "Rajshahi City",
+      "lat": 24.37,
+      "lng": 88.6,
+      "type": "Hotel",
+      "nearPlaces": [
+        "puthia-temples"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Restaurant",
+        "Parking"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — a city base for Puthia and the Varendra Research Museum.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-3.jpg?v=2",
+          "alt": "Sample hotel room for Padma View Residency",
+          "altBn": "Padma View Residency-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-dinajpur-guest",
+      "name": "Kantanagar Guest House",
+      "sample": true,
+      "division": "Rangpur",
+      "district": "Dinajpur",
+      "area": "Dinajpur Sadar",
+      "lat": 25.627,
+      "lng": 88.64,
+      "type": "Guesthouse",
+      "nearPlaces": [
+        "kantajew-temple"
+      ],
+      "amenities": [
+        "Breakfast on request"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — rooms in Dinajpur town for visiting Kantajew Temple.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-4.jpg?v=2",
+          "alt": "Sample hotel room for Kantanagar Guest House",
+          "altBn": "Kantanagar Guest House-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-cumilla-inn",
+      "name": "Mainamati Hills Inn",
+      "sample": true,
+      "division": "Chattogram",
+      "district": "Cumilla",
+      "area": "Kotbari",
+      "lat": 23.43,
+      "lng": 91.13,
+      "type": "Hotel",
+      "nearPlaces": [
+        "shalban-vihara"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Restaurant",
+        "Garden"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — near the Mainamati archaeological area.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-1.jpg?v=2",
+          "alt": "Sample hotel room for Mainamati Hills Inn",
+          "altBn": "Mainamati Hills Inn-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    },
+    {
+      "id": "h-sylhet-house",
+      "name": "Surma Courtyard House",
+      "sample": true,
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "area": "Dargah Gate",
+      "lat": 24.902,
+      "lng": 91.87,
+      "type": "Guesthouse",
+      "nearPlaces": [
+        "shah-jalal-shrine"
+      ],
+      "amenities": [
+        "Wi-Fi",
+        "Family rooms"
+      ],
+      "priceHint": null,
+      "summary": "Sample listing — walking distance area for the Shah Jalal shrine.",
+      "images": [
+        {
+          "src": "/images/hotels/hotel-room-2.jpg?v=2",
+          "alt": "Sample hotel room for Surma Courtyard House",
+          "altBn": "Surma Courtyard House-এর নমুনা কক্ষ",
+          "credit": "Sample listing — local project asset"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "source": "mock"
+  }
+}

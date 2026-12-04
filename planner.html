@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Planner &amp; Itinerary Builder — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container row between" style="align-items:flex-end;">
+        <div>
+          <span class="eyebrow" data-i18n="planner.eyebrow">Interactive Trip Architect</span>
+          <h1 data-i18n="planner.title">Bangladesh Tour &amp; Itinerary Planner</h1>
+          <p class="lead" style="max-width:740px;" data-i18n="planner.lead">
+            Curate a day-by-day expedition across coastal waters, misty hills, and historic landmarks. Calculate real-time budget estimates and save your customized itinerary.
+          </p>
+        </div>
+        <div class="card card-pad" style="padding:14px 18px; background:var(--color-surface); border:1px solid var(--color-primary);">
+          <div class="small muted" style="margin-bottom:6px;" data-i18n="planner.tryAiBanner">Want personalized recommendations first?</div>
+          <a href="ai-suggestions.html" class="btn btn-primary btn-sm" data-i18n="planner.tryAiBtn">Open AI Trip Suggestions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <div class="detail-layout">
+        <!-- Main Itinerary Column -->
+        <div class="stack" style="gap:var(--space-xl);">
+          <!-- Trip Meta Card -->
+          <div class="card card-pad">
+            <h3 style="margin-bottom:16px;" data-i18n="planner.overview">Trip Overview</h3>
+            <div class="form-grid" style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px;">
+              <div>
+                <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="planner.tripName">Trip Name</label>
+                <input type="text" id="tripNameInput" class="input-text btn-block" value="My Bangladesh Expedition">
+              </div>
+              <div>
+                <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="planner.durationDays">Duration (Days)</label>
+                <select id="tripDurationSelect" class="input-select btn-block">
+                  <option value="1">1 Day</option>
+                  <option value="2">2 Days</option>
+                  <option value="3" selected>3 Days</option>
+                  <option value="4">4 Days</option>
+                  <option value="5">5 Days</option>
+                  <option value="7">7 Days (Week)</option>
+                  <option value="10">10 Days</option>
+                </select>
+              </div>
+              <div>
+                <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="planner.travelers">Travelers</label>
+                <input type="number" id="tripVisitorsInput" class="input-text btn-block" min="1" max="50" value="2">
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Destination Control -->
+          <div class="card card-pad" style="background:var(--color-surface-alt);">
+            <div class="row between" style="gap:12px;">
+              <div style="flex:1;">
+                <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="planner.addDestTitle">Add a Destination to Your Itinerary</label>
+                <select id="destinationPickerSelect" class="input-select btn-block">
+                  <option value="" data-i18n="planner.chooseDest">-- Choose a destination to add --</option>
+                </select>
+              </div>
+              <div style="width:140px;">
+                <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="planner.assignDay">Assign to Day</label>
+                <select id="assignDaySelect" class="input-select btn-block">
+                  <option value="0">Day 1</option>
+                  <option value="1">Day 2</option>
+                  <option value="2">Day 3</option>
+                </select>
+              </div>
+              <div style="align-self:flex-end;">
+                <button id="addDestToPlanBtn" class="btn btn-primary btn-block" data-i18n="planner.addToDay">Add to Day</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day-Wise Schedule Container -->
+          <div id="itineraryDaysContainer" class="stack" style="gap:var(--space-lg);"></div>
+
+          <!-- Itinerary Map Preview -->
+          <div class="card card-pad">
+            <h3 style="margin-bottom:12px;" data-i18n="planner.routeMap">Route Map &amp; Stops</h3>
+            <div id="plannerMap" style="height:350px; border-radius:var(--radius-md); border:1px solid var(--color-border); z-index:1;"></div>
+            <div id="plannerMapCoords" class="small muted" style="margin-top:8px;" data-i18n="planner.mapNote">Map displays all pinned stops on your itinerary.</div>
+          </div>
+        </div>
+
+        <!-- Sticky Sidebar: Estimated Cost & Saved Trips -->
+        <div>
+          <div class="card card-pad detail-sidebar-card stack">
+            <h3 style="margin-bottom:14px;" data-i18n="planner.estBudgetTitle">Estimated Budget</h3>
+            <div style="padding:16px; background:var(--color-surface-alt); border-radius:var(--radius-md); text-align:center;">
+              <div class="small muted" data-i18n="planner.estTotalBdt">Estimated Total (BDT)</div>
+              <div id="planTotalCost" style="font-size:2rem; font-weight:700; color:var(--color-primary); margin:4px 0;">৳0</div>
+              <div id="planPerPersonCost" class="small muted">৳0 per traveler</div>
+            </div>
+
+            <ul class="fact-list" style="margin-top:14px;">
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="planner.transportEst">Transport Est.</span>
+                <span id="planCostTransport" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="planner.lodgingEst">Lodging / Stays</span>
+                <span id="planCostLodging" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="planner.guideEst">Guide Services</span>
+                <span id="planCostGuide" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="planner.foodEst">Meals &amp; Allowance</span>
+                <span id="planCostFood" class="fact-value">৳0</span>
+              </li>
+            </ul>
+
+            <button id="saveTripBtn" class="btn btn-primary btn-block" style="margin-top:12px;" data-i18n="planner.saveTripBtn">Save Trip to My Plans</button>
+            <div id="saveSuccessAlert" class="small" style="color:var(--color-success); font-weight:600; display:none; text-align:center;">
+              ✓ <span data-i18n="planner.savedSuccess">Plan saved to your account!</span>
+            </div>
+
+            <!-- Saved Trips Quick List -->
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--color-border-subtle);">
+              <h4 style="margin-bottom:10px;" data-i18n="planner.mySavedTrips">My Saved Trips</h4>
+              <div id="savedTripsList" class="stack" style="gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { DESTINATIONS, getDestinationById } from './js/data/destinations.js';
+    import { getSavedTrips, saveTrip, deleteTrip, getTripDraft, saveTripDraft } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, t } from './js/services/i18n.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('planner.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => {
+        applyDomTranslations(getLanguage());
+        renderDays();
+        renderSavedTrips();
+      });
+
+      const user = getCurrentUser();
+
+      // Load draft from store
+      let currentDraft = getTripDraft();
+
+      // Check URL for ?add=destId
+      const urlParams = new URLSearchParams(window.location.search);
+      const addDestId = urlParams.get('add');
+      if (addDestId) {
+        const dest = getDestinationById(addDestId);
+        if (dest && !currentDraft.days[0].destinations.includes(dest.id)) {
+          currentDraft.days[0].destinations.push(dest.id);
+          saveTripDraft(currentDraft);
+        }
+      }
+
+      // Populate Destination Picker dropdown
+      const destSelect = document.getElementById('destinationPickerSelect');
+      DESTINATIONS.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = `${d.name} (${d.district} • ${d.sectorTitle})`;
+        destSelect.appendChild(opt);
+      });
+
+      // Synchronize form inputs with current draft
+      document.getElementById('tripNameInput').value = currentDraft.name || 'My Bangladesh Expedition';
+      document.getElementById('tripDurationSelect').value = currentDraft.durationDays || 3;
+      document.getElementById('tripVisitorsInput').value = currentDraft.visitors || 2;
+
+      // Update Day Assign Select
+      const updateDayAssignOptions = () => {
+        const daySelect = document.getElementById('assignDaySelect');
+        daySelect.innerHTML = '';
+        for (let i = 0; i < currentDraft.days.length; i++) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = `Day ${i + 1}`;
+          daySelect.appendChild(opt);
+        }
+      };
+
+      // Leaflet Map setup
+      let map = null;
+      let markerGroup = null;
+      if (window.L) {
+        map = L.map('plannerMap').setView([23.8103, 90.4125], 7);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+        markerGroup = L.featureGroup().addTo(map);
+      }
+
+      const updateMapMarkers = () => {
+        if (!map || !markerGroup) return;
+        markerGroup.clearLayers();
+        const allDestIds = currentDraft.days.flatMap(d => d.destinations);
+        const uniqueIds = [...new Set(allDestIds)];
+
+        if (uniqueIds.length === 0) {
+          map.setView([23.8103, 90.4125], 7);
+          return;
+        }
+
+        uniqueIds.forEach(id => {
+          const d = getDestinationById(id);
+          if (d && d.lat && d.lng) {
+            const marker = L.marker([d.lat, d.lng])
+              .bindPopup(`<strong>${d.name}</strong><br>${d.subcategory}`);
+            markerGroup.addLayer(marker);
+          }
+        });
+
+        if (markerGroup.getLayers().length > 0) {
+          map.fitBounds(markerGroup.getBounds().pad(0.2));
+        }
+      };
+
+      // Budget Calculation Logic
+      const calculatePlanCost = () => {
+        const days = Number(currentDraft.durationDays) || 3;
+        const visitors = Number(currentDraft.visitors) || 2;
+        const nights = Math.max(0, days - 1);
+        const rooms = Math.ceil(visitors / 2);
+
+        const allDestIds = currentDraft.days.flatMap(d => d.destinations);
+        const uniqueDestCount = new Set(allDestIds).size;
+
+        const transport = 3500 + (uniqueDestCount * 1200);
+        const lodging = nights * rooms * 4500;
+        const guide = days * 2200;
+        const food = days * visitors * 900;
+
+        const total = transport + lodging + guide + food;
+        const perPerson = visitors > 0 ? Math.round(total / visitors) : total;
+
+        document.getElementById('planTotalCost').textContent = `৳${total.toLocaleString()}`;
+        document.getElementById('planPerPersonCost').textContent = `৳${perPerson.toLocaleString()} per traveler`;
+        document.getElementById('planCostTransport').textContent = `৳${transport.toLocaleString()}`;
+        document.getElementById('planCostLodging').textContent = `৳${lodging.toLocaleString()}`;
+        document.getElementById('planCostGuide').textContent = `৳${guide.toLocaleString()}`;
+        document.getElementById('planCostFood').textContent = `৳${food.toLocaleString()}`;
+
+        return total;
+      };
+
+      // Render Day-by-Day itinerary list
+      const renderDays = () => {
+        const container = document.getElementById('itineraryDaysContainer');
+        const lang = getLanguage();
+        container.innerHTML = currentDraft.days.map((d, dayIdx) => {
+          const destCards = d.destinations.map((destId, destIdx) => {
+            const dest = getDestinationById(destId);
+            if (!dest) return '';
+            const photo = dest.images && dest.images[0] ? dest.images[0].src : null;
+            const title = getLocalizedName(dest, lang);
+            const thumbHtml = photo
+              ? `<img src="${photo}" alt="${title}" loading="lazy" width="48" height="48" style="width:48px; height:48px; border-radius:var(--radius-sm); object-fit:cover;" onerror="this.style.display='none'">`
+              : `<div style="width:48px; height:48px; border-radius:var(--radius-sm); background:var(--color-surface-alt); display:grid; place-items:center; font-weight:700; color:var(--color-primary);">${title.charAt(0)}</div>`;
+            return `
+              <div class="card card-pad" style="padding:12px; background:var(--color-surface); margin-bottom:8px;">
+                <div class="row between">
+                  <div class="row" style="gap:12px;">
+                    ${thumbHtml}
+                    <div>
+                      <strong>${title}</strong>
+                      <div class="small muted">📍 ${dest.district} • ${dest.subcategory}</div>
+                    </div>
+                  </div>
+                  <div class="row" style="gap:8px;">
+                    <a href="destination-detail.html?id=${dest.id}" target="_blank" class="btn btn-ghost btn-sm" style="padding:4px 8px;">${t('planner.view', lang)}</a>
+                    <button class="btn btn-ghost btn-sm" data-remove-dest="${dayIdx}-${destIdx}" style="color:var(--color-danger); padding:4px 8px;">${t('planner.remove', lang)}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="card card-pad" style="border-left: 4px solid var(--color-accent);">
+              <div class="row between" style="margin-bottom:12px;">
+                <div>
+                  <h4 style="color:var(--color-primary); font-size:1.2rem;">${t('planner.dayPrefix', lang)} ${dayIdx + 1}: ${d.title || 'Exploration'}</h4>
+                  <div class="small muted">${d.destinations.length} ${lang === 'bn' ? 'টি গন্তব্য নির্ধারিত' : 'destination(s) scheduled'}</div>
+                </div>
+              </div>
+              <div class="stack" style="gap:6px;">
+                ${destCards || `<div class="small muted" style="padding:8px 0;">${t('planner.noDestDay', lang)}</div>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        updateDayAssignOptions();
+        updateMapMarkers();
+        calculatePlanCost();
+      };
+
+      // Render Saved Trips
+      const renderSavedTrips = () => {
+        const saved = getSavedTrips(user?.email);
+        const container = document.getElementById('savedTripsList');
+        if (saved.length === 0) {
+          container.innerHTML = '<div class="small muted">No saved itineraries yet.</div>';
+          return;
+        }
+
+        container.innerHTML = saved.map(t => `
+          <div class="card card-pad" style="padding:10px 14px; background:var(--color-surface-alt);">
+            <div class="row between">
+              <div>
+                <strong style="font-size:0.95rem;">${t.name}</strong>
+                <div class="small muted">${t.durationDays} Days • ${t.visitors} Travelers</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-load-trip="${t.id}" style="padding:4px 10px;">Load</button>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      // Listeners
+      document.getElementById('tripNameInput').addEventListener('input', (e) => {
+        currentDraft.name = e.target.value.trim();
+        saveTripDraft(currentDraft);
+      });
+
+      document.getElementById('tripDurationSelect').addEventListener('change', (e) => {
+        const newDays = Number(e.target.value);
+        currentDraft.durationDays = newDays;
+        while (currentDraft.days.length < newDays) {
+          currentDraft.days.push({ day: currentDraft.days.length + 1, title: 'Regional Exploration', destinations: [] });
+        }
+        if (currentDraft.days.length > newDays) {
+          currentDraft.days = currentDraft.days.slice(0, newDays);
+        }
+        saveTripDraft(currentDraft);
+        renderDays();
+      });
+
+      document.getElementById('tripVisitorsInput').addEventListener('input', (e) => {
+        currentDraft.visitors = Number(e.target.value) || 2;
+        saveTripDraft(currentDraft);
+        calculatePlanCost();
+      });
+
+      document.getElementById('addDestToPlanBtn').addEventListener('click', () => {
+        const destId = document.getElementById('destinationPickerSelect').value;
+        const dayIdx = Number(document.getElementById('assignDaySelect').value) || 0;
+        if (!destId) return;
+
+        if (currentDraft.days[dayIdx]) {
+          currentDraft.days[dayIdx].destinations.push(destId);
+          saveTripDraft(currentDraft);
+          renderDays();
+        }
+      });
+
+      // Remove Destination Delegation
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-dest]');
+        if (btn) {
+          const [dayIdx, destIdx] = btn.getAttribute('data-remove-dest').split('-').map(Number);
+          if (currentDraft.days[dayIdx]) {
+            currentDraft.days[dayIdx].destinations.splice(destIdx, 1);
+            saveTripDraft(currentDraft);
+            renderDays();
+          }
+        }
+
+        const loadBtn = e.target.closest('[data-load-trip]');
+        if (loadBtn) {
+          const tripId = loadBtn.getAttribute('data-load-trip');
+          const saved = getSavedTrips(user?.email);
+          const found = saved.find(t => t.id === tripId);
+          if (found) {
+            currentDraft = JSON.parse(JSON.stringify(found));
+            saveTripDraft(currentDraft);
+            document.getElementById('tripNameInput').value = currentDraft.name;
+            document.getElementById('tripDurationSelect').value = currentDraft.durationDays;
+            document.getElementById('tripVisitorsInput').value = currentDraft.visitors;
+            renderDays();
+          }
+        }
+      });
+
+      // Save Trip
+      document.getElementById('saveTripBtn').addEventListener('click', () => {
+        const total = calculatePlanCost();
+        const tripRecord = {
+          id: currentDraft.id || undefined,
+          name: currentDraft.name,
+          userEmail: user?.email || 'traveler@wanderheritage.bd',
+          durationDays: currentDraft.durationDays,
+          visitors: currentDraft.visitors,
+          estimatedCost: total,
+          days: currentDraft.days
+        };
+
+        saveTrip(tripRecord);
+        const alertBox = document.getElementById('saveSuccessAlert');
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
+        renderSavedTrips();
+      });
+
+      renderDays();
+      renderSavedTrips();
+    });
+  </script>
+</body>
+</html>

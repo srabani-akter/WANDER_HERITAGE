@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Dashboard — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="container section" style="padding-top: var(--space-xl);">
+    <!-- User Profile Header Card -->
+    <div class="card card-pad" style="margin-bottom: var(--space-xl); background:var(--color-surface); border:1.5px solid var(--color-border);">
+      <div class="row between">
+        <div class="row" style="gap:18px;">
+          <img id="userAvatar" src="" alt="User Avatar" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--color-primary);">
+          <div>
+            <div class="row" style="gap:8px; margin-bottom:4px;">
+              <h2 id="userName" style="font-size:1.6rem; margin-bottom:0;">User Name</h2>
+              <span id="userRoleBadge" class="badge">Role</span>
+            </div>
+            <div id="userEmail" class="small muted">email@domain.com</div>
+            <div id="userInstitution" class="small muted" style="margin-top:2px;">Institution</div>
+          </div>
+        </div>
+
+        <div class="row" style="gap:10px;">
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="dashboard.switchAccount">Switch Account</a>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" data-i18n="dashboard.signOut">Sign Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role-Based Dashboard Navigation Tabs -->
+    <div class="dashboard-tabs">
+      <button class="dash-tab-btn" data-dash-tab="traveler" data-i18n="dashboard.tabTraveler">Traveler Dashboard</button>
+      <button class="dash-tab-btn" data-dash-tab="researcher" data-i18n="dashboard.tabResearcher">Researcher Dashboard</button>
+      <button class="dash-tab-btn" data-dash-tab="guide" data-i18n="dashboard.tabGuide">Local Guide Dashboard</button>
+      <button class="dash-tab-btn" data-dash-tab="admin" data-i18n="dashboard.tabAdmin">Platform Administrator</button>
+      <button class="dash-tab-btn" data-dash-tab="support">Support chats <span id="supportUnreadTabBadge" class="badge badge-danger" style="display:none; margin-left:6px;">0</span></button>
+    </div>
+
+    <!-- ==========================================
+         TAB 1: REGISTERED TRAVELER DASHBOARD
+         ========================================== -->
+    <div id="dashTraveler" class="stack" style="gap:var(--space-2xl); display:none;">
+      <!-- Traveler Metrics -->
+      <div class="grid-4">
+        <div class="card card-pad center" style="padding:16px;">
+          <div class="small muted" data-i18n="dashboard.activeBookings">Active Bookings</div>
+          <div id="travelerBookingsCount" style="font-size:1.8rem; font-weight:700; color:var(--color-primary); margin-top:4px;">0</div>
+        </div>
+        <div class="card card-pad center" style="padding:16px;">
+          <div class="small muted" data-i18n="dashboard.savedWishlist">Saved Wishlist</div>
+          <div id="travelerFavsCount" style="font-size:1.8rem; font-weight:700; color:var(--color-accent); margin-top:4px;">0</div>
+        </div>
+        <div class="card card-pad center" style="padding:16px;">
+          <div class="small muted" data-i18n="dashboard.plannedItineraries">Planned Itineraries</div>
+          <div id="travelerTripsCount" style="font-size:1.8rem; font-weight:700; color:var(--color-primary); margin-top:4px;">0</div>
+        </div>
+        <div class="card card-pad center" style="padding:16px;">
+          <div class="small muted" data-i18n="dashboard.submittedReviews">Submitted Reviews</div>
+          <div id="travelerReviewsCount" style="font-size:1.8rem; font-weight:700; color:var(--color-gold); margin-top:4px;">0</div>
+        </div>
+      </div>
+
+      <!-- Bookings Management -->
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:14px;">
+          <h3 data-i18n="dashboard.myBookings">My Booking Requests</h3>
+          <span class="small muted" data-i18n="dashboard.hotelsAndGuides">Hotels &amp; Guided Tours</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking Ref</th>
+                <th>Type</th>
+                <th>Service / Property</th>
+                <th>Dates</th>
+                <th>Visitors</th>
+                <th>Estimated Fee</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="travelerBookingsTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Saved Wishlist Grid -->
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:14px;">
+          <h3>My Saved Destination Wishlist</h3>
+          <a href="sites.html" class="small" style="font-weight:600;">Browse more places &rarr;</a>
+        </div>
+        <div id="travelerWishlistGrid" class="grid-cards">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Saved Travel Itineraries -->
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:14px;">
+          <h3>My Custom Itineraries</h3>
+          <a href="planner.html" class="btn btn-outline btn-sm">Create New Plan</a>
+        </div>
+        <div id="travelerTripsGrid" class="grid-cards cols-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: VERIFIED RESEARCHER DASHBOARD
+         ========================================== -->
+    <div id="dashResearcher" class="stack" style="gap:var(--space-2xl); display:none;">
+      <div class="card card-pad" style="background:var(--color-surface-alt); border-left:5px solid var(--role-researcher);">
+        <h3 style="color:var(--color-primary); margin-bottom:6px;">Academic Researcher Verification Portal</h3>
+        <p class="small muted" style="margin-bottom:12px;">
+          Verified researchers possess formal credentials to document architectural erosion, submit conservation alerts, and verify historical site chronology.
+        </p>
+        <div class="row" style="gap:12px;">
+          <a href="community.html" class="btn btn-primary btn-sm">Submit Archaeological Field Survey</a>
+          <span class="badge badge-researcher">✓ Accredited Contributor</span>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 style="margin-bottom:14px;">My Submitted Field Studies &amp; Surveys</h3>
+        <div id="researcherSubmissionsList" class="stack" style="gap:12px;">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: VERIFIED LOCAL GUIDE DASHBOARD
+         ========================================== -->
+    <div id="dashGuide" class="stack" style="gap:var(--space-2xl); display:none;">
+      <div class="card card-pad" style="background:var(--color-surface-alt); border-left:5px solid var(--role-guide);">
+        <div class="row between">
+          <div>
+            <h3 style="color:var(--color-primary); margin-bottom:4px;">Local Guide Operations Console</h3>
+            <p class="small muted" style="margin-bottom:0;">Manage incoming client tour requests and service availability.</p>
+          </div>
+          <div class="row" style="gap:10px;">
+            <span class="small" style="font-weight:600;">Status:</span>
+            <button id="guideAvailabilityToggle" class="btn btn-outline btn-sm" style="color:var(--color-success); border-color:var(--color-success);">🟢 Available for Bookings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 style="margin-bottom:14px;">Incoming Client Booking Requests</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Client Name</th>
+                <th>Client Contact</th>
+                <th>Dates</th>
+                <th>Party Size</th>
+                <th>Estimated Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guideRequestsTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 4: PLATFORM ADMINISTRATOR DASHBOARD
+         ========================================== -->
+    <div id="dashAdmin" class="stack" style="gap:var(--space-2xl); display:none;">
+      <!-- Platform Real Metrics -->
+      <div class="card card-pad">
+        <h3 style="margin-bottom:16px;">Platform Statistics &amp; Metrics</h3>
+        <div id="adminMetricsGrid" class="grid-4" style="gap:16px;">
+          <!-- Rendered dynamically from getPlatformMetrics -->
+        </div>
+      </div>
+
+      <!-- Community Submissions Moderation Queue -->
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:14px;">
+          <h3>Community Submissions Moderation Queue</h3>
+          <span class="badge badge-warning" id="pendingModerationCountBadge">0 Pending</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author &amp; Role</th>
+                <th>Destination</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminModerationTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bookings Oversight -->
+      <div class="card card-pad">
+        <h3 style="margin-bottom:14px;">All Platform Bookings Oversight</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Type</th>
+                <th>Client</th>
+                <th>Target Provider</th>
+                <th>Dates</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTable">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 5: LIVE SUPPORT CHATS
+         ========================================== -->
+    <div id="dashSupport" class="stack" style="gap:var(--space-lg); display:none;">
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:12px;">
+          <div>
+            <h3 id="supportPanelTitle" style="margin-bottom:4px;">Support Chats</h3>
+            <p class="small muted" id="supportPanelSub" style="margin:0;">Live support conversations and photo attachments (JPG/PNG/WebP, max 5 MB).</p>
+          </div>
+          <button id="dashNewSupportBtn" type="button" class="btn btn-primary btn-sm">+ Talk to an admin</button>
+        </div>
+        <div style="padding:10px 14px; border-radius:var(--radius-sm); background:var(--color-warning-soft); color:var(--color-warning); font-size:0.84rem; font-weight:600; margin-bottom:14px;">
+          ⚠️ Security notice: Never share passwords, NID, bank/card numbers, or sensitive personal documents in support chat.
+        </div>
+        <div class="row" style="gap:8px; margin-bottom:14px;">
+          <button type="button" class="chip active" data-sup-filter="all">All</button>
+          <button type="button" class="chip" data-sup-filter="open">Open</button>
+          <button type="button" class="chip" data-sup-filter="pending">Pending</button>
+          <button type="button" class="chip" data-sup-filter="closed">Closed</button>
+          <input id="supportSearchInput" class="input" type="search" placeholder="Search subject or user..." style="max-width:260px; margin-left:auto;" />
+        </div>
+        <div id="supportWorkspace" style="display:grid; grid-template-columns: minmax(240px, 320px) 1fr; gap:16px;">
+          <div id="supportConvList" class="stack" style="gap:8px; max-height:460px; overflow-y:auto;"></div>
+          <div id="supportThreadPane" class="card card-pad" style="background:var(--color-surface-alt); min-height:360px; display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { openSupportModal } from './js/components/supportModal.js';
+    import {
+      listSupportConversations,
+      getSupportThread,
+      sendSupportMessage,
+      markSupportRead,
+      updateSupportConversation,
+      validateSupportImageFile,
+      getTotalUnreadSupportCount
+    } from './js/services/supportChat.js';
+    import { getCurrentUser, USER_ROLES, logoutUser } from './js/services/auth.js';
+    import { getDestinationById } from './js/data/destinations.js';
+    import {
+      getBookings, updateBookingStatus,
+      getFavorites, toggleFavorite,
+      getSavedTrips,
+      getReviews,
+      getCommunitySubmissions, moderateCommunityPost,
+      getPlatformMetrics
+    } from './js/services/store.js';
+    import { getLanguage, applyDomTranslations } from './js/services/i18n.js';
+    import { renderDestinationMedia } from './js/utils/media.js';
+    import { getFirestoreApi, escapeDeep, describeFirebaseError } from './js/firebase-live.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('dashboard.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => applyDomTranslations(getLanguage()));
+
+      const user = getCurrentUser();
+      // All Firestore posts for moderation (null = not the Firebase admin → local data as before)
+      let liveModPosts = null;
+      const currentRole = USER_ROLES[user.role] || USER_ROLES.traveler;
+
+      // Populate Header Profile Info
+      const userAvatarEl = document.getElementById('userAvatar');
+      if (user.avatar) {
+        userAvatarEl.src = user.avatar;
+      } else {
+        userAvatarEl.outerHTML = '<div id="userAvatar" class="wh-neutral-avatar" style="width:72px; height:72px;"><svg viewBox="0 0 24 24" fill="currentColor" style="width:60%; height:60%;"><circle cx="12" cy="8.5" r="4"></circle><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"></path></svg></div>';
+      }
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userInstitution').textContent = user.institution || `Member since ${user.joinedDate || '2026'}`;
+
+      const roleBadge = document.getElementById('userRoleBadge');
+      roleBadge.className = `badge ${currentRole.badgeClass}`;
+      roleBadge.textContent = currentRole.badge;
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        logoutUser();
+        window.location.href = 'login.html';
+      });
+
+      // Tab Management
+      const tabs = document.querySelectorAll('.dash-tab-btn');
+      const views = {
+        traveler: document.getElementById('dashTraveler'),
+        researcher: document.getElementById('dashResearcher'),
+        guide: document.getElementById('dashGuide'),
+        admin: document.getElementById('dashAdmin'),
+        support: document.getElementById('dashSupport')
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let activeTab = urlParams.get('tab') || user.role || 'traveler';
+      if (!views[activeTab]) activeTab = 'traveler';
+
+      const showTab = (tabName) => {
+        tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-dash-tab') === tabName));
+        Object.keys(views).forEach(k => {
+          if (views[k]) views[k].style.display = (k === tabName) ? 'flex' : 'none';
+        });
+
+        if (tabName === 'traveler') renderTravelerDashboard();
+        else if (tabName === 'researcher') renderResearcherDashboard();
+        else if (tabName === 'guide') renderGuideDashboard();
+        else if (tabName === 'admin') renderAdminDashboard();
+        else if (tabName === 'support') renderSupportDashboard();
+      };
+
+      tabs.forEach(t => {
+        t.addEventListener('click', () => {
+          const tab = t.getAttribute('data-dash-tab');
+          showTab(tab);
+        });
+      });
+
+      // -----------------------------------------------------------------
+      // 1. RENDER TRAVELER DASHBOARD
+      // -----------------------------------------------------------------
+      const renderTravelerDashboard = () => {
+        const bookings = getBookings(user.email, user.role);
+        const favs = getFavorites(user.email);
+        const trips = getSavedTrips(user.email);
+        const reviews = getReviews();
+
+        document.getElementById('travelerBookingsCount').textContent = bookings.length;
+        document.getElementById('travelerFavsCount').textContent = favs.length;
+        document.getElementById('travelerTripsCount').textContent = trips.length;
+        document.getElementById('travelerReviewsCount').textContent = reviews.length;
+
+        // Bookings Table
+        const bTable = document.getElementById('travelerBookingsTable');
+        if (bookings.length === 0) {
+          bTable.innerHTML = `<tr><td colspan="8" class="center small muted" style="padding:24px;">No active booking requests. Explore <a href="hotels.html">Hotels</a> or <a href="guides.html">Guides</a>.</td></tr>`;
+        } else {
+          bTable.innerHTML = bookings.map(b => {
+            const statusClass = b.status === 'Confirmed' ? 'badge-verified' : b.status === 'Cancelled' ? 'badge-danger' : 'badge-gold';
+            return `
+              <tr>
+                <td class="mono small"><strong>${b.id}</strong></td>
+                <td><span class="badge" style="background:var(--color-surface-alt);">${b.type.toUpperCase()}</span></td>
+                <td><strong>${b.targetName}</strong></td>
+                <td class="small">${b.startDate} &rarr; ${b.endDate}</td>
+                <td>${b.visitors} travelers</td>
+                <td><strong>৳${(b.totalEstimate || 0).toLocaleString()}</strong></td>
+                <td><span class="badge ${statusClass}">${b.status}</span></td>
+                <td>
+                  ${b.status === 'Pending' ? `<button class="btn btn-ghost btn-sm" data-cancel-booking="${b.id}" style="color:var(--color-danger); padding:4px 8px;">Cancel</button>` : '<span class="small muted">—</span>'}
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        // Wishlist Grid
+        const favGrid = document.getElementById('travelerWishlistGrid');
+        if (favs.length === 0) {
+          favGrid.innerHTML = `<div class="small muted" style="grid-column:1/-1;">Your wishlist is empty. Browse destinations and click the heart icon.</div>`;
+        } else {
+          favGrid.innerHTML = favs.map(id => {
+            const dest = getDestinationById(id);
+            if (!dest) return '';
+            return `
+              <div class="card" style="overflow:hidden;">
+                <div style="height:140px; position:relative;">
+                  ${renderDestinationMedia(dest, dest.name, getLanguage(), { lazy: true })}
+                  <button class="dest-fav-btn active" data-fav-remove="${dest.id}" style="top:8px; right:8px;" title="Remove from favorites">&times;</button>
+                </div>
+                <div class="card-pad" style="padding:14px;">
+                  <h4 style="margin-bottom:4px;"><a href="destination-detail.html?id=${dest.id}">${dest.name}</a></h4>
+                  <div class="small muted" style="margin-bottom:8px;">📍 ${dest.district} • ${dest.subcategory}</div>
+                  <a href="destination-detail.html?id=${dest.id}" class="btn btn-outline btn-sm btn-block">View Details</a>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Trips Grid
+        const tripsGrid = document.getElementById('travelerTripsGrid');
+        if (trips.length === 0) {
+          tripsGrid.innerHTML = `<div class="small muted" style="grid-column:1/-1;">No saved tour itineraries. Build one with our <a href="planner.html">Tour Planner</a>.</div>`;
+        } else {
+          tripsGrid.innerHTML = trips.map(t => `
+            <div class="card card-pad" style="background:var(--color-surface-alt);">
+              <div class="row between" style="margin-bottom:8px;">
+                <h4 style="margin-bottom:0;">${t.name}</h4>
+                <span class="badge badge-gold">${t.durationDays} Days</span>
+              </div>
+              <p class="small muted" style="margin-bottom:12px;">Party: ${t.visitors} Travelers • Est: ৳${(t.estimatedCost || 0).toLocaleString()}</p>
+              <div class="row" style="gap:8px;">
+                <a href="planner.html" class="btn btn-outline btn-sm">Open in Planner</a>
+              </div>
+            </div>
+          `).join('');
+        }
+      };
+
+      // -----------------------------------------------------------------
+      // 2. RENDER RESEARCHER DASHBOARD
+      // -----------------------------------------------------------------
+      const renderResearcherDashboard = () => {
+        const posts = getCommunitySubmissions('all').filter(p => p.type === 'research' || p.authorRole?.includes('Researcher'));
+        const container = document.getElementById('researcherSubmissionsList');
+
+        if (posts.length === 0) {
+          container.innerHTML = `<div class="small muted">No archaeological submissions on record. Submit a field survey via the button above.</div>`;
+          return;
+        }
+
+        container.innerHTML = posts.map(p => `
+          <div class="card card-pad">
+            <div class="row between" style="margin-bottom:6px;">
+              <strong>${p.title}</strong>
+              <span class="badge ${p.status === 'Approved' ? 'badge-verified' : 'badge-gold'}">${p.status || 'Approved'}</span>
+            </div>
+            <div class="small muted" style="margin-bottom:8px;">📍 Site: ${p.placeName || p.placeId} • Date: ${p.createdAt}</div>
+            <p class="small" style="line-height:1.5;">${p.body}</p>
+          </div>
+        `).join('');
+      };
+
+      // -----------------------------------------------------------------
+      // 3. RENDER GUIDE DASHBOARD
+      // -----------------------------------------------------------------
+      const renderGuideDashboard = () => {
+        const requests = getBookings(user.email, 'guide');
+        const gTable = document.getElementById('guideRequestsTable');
+
+        if (requests.length === 0) {
+          gTable.innerHTML = `<tr><td colspan="8" class="center small muted" style="padding:24px;">No tour requests currently assigned to this guide account.</td></tr>`;
+          return;
+        }
+
+        gTable.innerHTML = requests.map(b => {
+          const statusClass = b.status === 'Confirmed' ? 'badge-verified' : b.status === 'Rejected' ? 'badge-danger' : 'badge-gold';
+          return `
+            <tr>
+              <td class="mono small">${b.id}</td>
+              <td><strong>${b.userName || 'Client'}</strong></td>
+              <td class="small">${b.userPhone || b.userEmail}</td>
+              <td class="small">${b.startDate} &rarr; ${b.endDate}</td>
+              <td>${b.visitors} pax</td>
+              <td><strong>৳${(b.totalEstimate || 0).toLocaleString()}</strong></td>
+              <td><span class="badge ${statusClass}">${b.status}</span></td>
+              <td>
+                ${b.status === 'Pending' ? `
+                  <div class="row" style="gap:6px;">
+                    <button class="btn btn-primary btn-sm" data-update-booking="${b.id}" data-new-status="Confirmed" style="padding:3px 8px;">Accept</button>
+                    <button class="btn btn-ghost btn-sm" data-update-booking="${b.id}" data-new-status="Rejected" style="color:var(--color-danger); padding:3px 8px;">Decline</button>
+                  </div>
+                ` : `<span class="small muted">Updated</span>`}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      };
+
+      // -----------------------------------------------------------------
+      // 4. RENDER PLATFORM ADMINISTRATOR DASHBOARD
+      // -----------------------------------------------------------------
+      const renderAdminDashboard = () => {
+        const metrics = getPlatformMetrics();
+        const pendingCount = liveModPosts
+          ? liveModPosts.filter(p => p.status === 'Pending').length
+          : metrics.pendingModeration;
+        const mGrid = document.getElementById('adminMetricsGrid');
+
+        mGrid.innerHTML = `
+          <div class="card card-pad center" style="padding:14px; background:var(--color-surface-alt);">
+            <div class="small muted">Total Destinations</div>
+            <div style="font-size:1.8rem; font-weight:700; color:var(--color-primary);">${metrics.totalDestinations}</div>
+            <div class="small muted">(${metrics.seaDestinations} Sea, ${metrics.hillDestinations} Hill, ${metrics.heritageDestinations} Heritage)</div>
+          </div>
+          <div class="card card-pad center" style="padding:14px; background:var(--color-surface-alt);">
+            <div class="small muted">Verified Local Guides</div>
+            <div style="font-size:1.8rem; font-weight:700; color:var(--color-accent);">${metrics.verifiedGuides} / ${metrics.totalGuides}</div>
+          </div>
+          <div class="card card-pad center" style="padding:14px; background:var(--color-surface-alt);">
+            <div class="small muted">Total Stays &amp; Lodges</div>
+            <div style="font-size:1.8rem; font-weight:700; color:var(--color-primary);">${metrics.totalHotels}</div>
+          </div>
+          <div class="card card-pad center" style="padding:14px; background:var(--color-surface-alt);">
+            <div class="small muted">Pending Moderation</div>
+            <div style="font-size:1.8rem; font-weight:700; color:var(--color-danger);">${pendingCount}</div>
+          </div>
+        `;
+
+        document.getElementById('pendingModerationCountBadge').textContent = `${pendingCount} Pending Review`;
+
+        // Moderation Table
+        const communityPosts = liveModPosts || getCommunitySubmissions('all');
+        const modTable = document.getElementById('adminModerationTable');
+
+        modTable.innerHTML = communityPosts.map(p => {
+          const statusClass = p.status === 'Approved' ? 'badge-verified' : p.status === 'Rejected' ? 'badge-danger' : 'badge-gold';
+          return `
+            <tr>
+              <td><strong>${p.title}</strong></td>
+              <td>${p.author} <span class="small muted">(${p.authorRole})</span></td>
+              <td>${p.placeName || p.placeId}</td>
+              <td><span class="badge" style="background:var(--color-surface-alt);">${p.badge || p.type}</span></td>
+              <td><span class="badge ${statusClass}">${p.status || 'Approved'}</span></td>
+              <td>
+                <div class="row" style="gap:6px;">
+                  <button class="btn btn-outline btn-sm" data-mod-post="${p.id}" data-mod-status="Approved" style="padding:3px 8px;">Approve</button>
+                  <button class="btn btn-ghost btn-sm" data-mod-post="${p.id}" data-mod-status="Rejected" style="color:var(--color-danger); padding:3px 8px;">Reject</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Admin Bookings Overview
+        const allBookings = getBookings();
+        const aBookTable = document.getElementById('adminBookingsTable');
+
+        aBookTable.innerHTML = allBookings.map(b => `
+          <tr>
+            <td class="mono small">${b.id}</td>
+            <td><span class="badge" style="background:var(--color-surface-alt);">${b.type.toUpperCase()}</span></td>
+            <td>${b.userName} (${b.userEmail})</td>
+            <td><strong>${b.targetName}</strong></td>
+            <td class="small">${b.startDate} &rarr; ${b.endDate}</td>
+            <td><strong>৳${(b.totalEstimate || 0).toLocaleString()}</strong></td>
+            <td><span class="badge ${b.status === 'Confirmed' ? 'badge-verified' : b.status === 'Cancelled' ? 'badge-danger' : 'badge-gold'}">${b.status}</span></td>
+            <td>
+              <select class="input-select" data-admin-booking-status="${b.id}" style="padding:2px 8px; font-size:0.8rem;">
+                <option value="Pending" ${b.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="Completed" ${b.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                <option value="Rejected" ${b.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                <option value="Cancelled" ${b.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+      };
+
+      // Global Delegation for Actions
+      document.addEventListener('click', async (e) => {
+        // Cancel Traveler Booking
+        const cancelBtn = e.target.closest('[data-cancel-booking]');
+        if (cancelBtn) {
+          const bId = cancelBtn.getAttribute('data-cancel-booking');
+          updateBookingStatus(bId, 'Cancelled');
+          renderTravelerDashboard();
+        }
+
+        // Remove Wishlist
+        const removeFavBtn = e.target.closest('[data-fav-remove]');
+        if (removeFavBtn) {
+          const dId = removeFavBtn.getAttribute('data-fav-remove');
+          toggleFavorite(user.email, dId);
+          renderTravelerDashboard();
+        }
+
+        // Guide Accept/Decline Booking
+        const guideActionBtn = e.target.closest('[data-update-booking]');
+        if (guideActionBtn) {
+          const bId = guideActionBtn.getAttribute('data-update-booking');
+          const newStatus = guideActionBtn.getAttribute('data-new-status');
+          updateBookingStatus(bId, newStatus);
+          renderGuideDashboard();
+        }
+
+        // Admin Moderation
+        const modBtn = e.target.closest('[data-mod-post]');
+        if (modBtn) {
+          const postId = modBtn.getAttribute('data-mod-post');
+          const status = modBtn.getAttribute('data-mod-status');
+          const api = liveModPosts ? await getFirestoreApi() : null;
+          if (api) {
+            try {
+              await api.setCommunityPostStatus(postId, status);   // live listener redraws the table
+            } catch (err) {
+              alert('Could not update the post: ' + describeFirebaseError(err));
+            }
+            return;
+          }
+          moderateCommunityPost(postId, status);                   // old local behaviour
+          renderAdminDashboard();
+        }
+      });
+
+      // REALTIME moderation list — only works for the Firebase admin (the rules block everyone else).
+      getFirestoreApi().then((api) => {
+        if (!api) return;
+        api.watchAllCommunityPosts(
+          (posts) => { liveModPosts = posts.map(escapeDeep); renderAdminDashboard(); },
+          (err) => {
+            console.info('[Firebase] Moderation list uses local data:', describeFirebaseError(err));
+            liveModPosts = null;
+            renderAdminDashboard();
+          },
+        );
+      });
+
+      // Admin select status change listener
+      document.addEventListener('change', (e) => {
+        const select = e.target.closest('[data-admin-booking-status]');
+        if (select) {
+          const bId = select.getAttribute('data-admin-booking-status');
+          updateBookingStatus(bId, select.value);
+          renderAdminDashboard();
+        }
+      });
+
+      // Guide availability toggle
+      const availToggle = document.getElementById('guideAvailabilityToggle');
+      let isAvailable = true;
+      if (availToggle) {
+        availToggle.addEventListener('click', () => {
+          isAvailable = !isAvailable;
+          if (isAvailable) {
+            availToggle.textContent = '🟢 Available for Bookings';
+            availToggle.style.color = 'var(--color-success)';
+            availToggle.style.borderColor = 'var(--color-success)';
+          } else {
+            availToggle.textContent = '🔴 Offline / Fully Booked';
+            availToggle.style.color = 'var(--color-danger)';
+            availToggle.style.borderColor = 'var(--color-danger)';
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------
+      // 5. RENDER LIVE SUPPORT CHATS (Admin Inbox & User Ownership-Isolated View)
+      // -----------------------------------------------------------------
+      let supFilter = 'all';
+      let supQuery = '';
+      let supActiveId = null;
+      let supAttachment = null;
+
+      const updateSupportBadge = () => {
+        const badge = document.getElementById('supportUnreadTabBadge');
+        if (!badge) return;
+        const count = getTotalUnreadSupportCount(user);
+        badge.textContent = String(count);
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+      };
+
+      const renderSupportDashboard = () => {
+        updateSupportBadge();
+        const isAdmin = user.role === 'admin';
+        const titleEl = document.getElementById('supportPanelTitle');
+        const subEl = document.getElementById('supportPanelSub');
+        const newBtn = document.getElementById('dashNewSupportBtn');
+        if (titleEl) titleEl.textContent = isAdmin ? 'Support Chats (Admin Inbox)' : 'My Support Chats';
+        if (subEl) subEl.textContent = isAdmin
+          ? 'Filter, assign, reply with photos, and close/reopen traveler support threads.'
+          : 'Your private conversations with Wander & Heritage support admins.';
+        if (newBtn) newBtn.style.display = isAdmin ? 'none' : 'inline-flex';
+
+        const listRes = listSupportConversations(user, { statusFilter: supFilter, query: supQuery });
+        const convs = listRes.success ? listRes.data : [];
+        const listEl = document.getElementById('supportConvList');
+        const paneEl = document.getElementById('supportThreadPane');
+
+        if (!convs.length) {
+          listEl.innerHTML = `<div class="small muted">No support conversations match this filter.</div>`;
+          paneEl.innerHTML = `<div class="small muted">Select or start a support chat to view messages.</div>`;
+          return;
+        }
+
+        if (!supActiveId || !convs.some((c) => c.id === supActiveId)) {
+          supActiveId = convs[0].id;
+        }
+
+        listEl.innerHTML = convs.map((c) => {
+          const unread = isAdmin ? (c.unreadByAdmin || 0) : (c.unreadByUser || 0);
+          const isSel = c.id === supActiveId;
+          return `
+            <button type="button" class="card card-pad" data-dash-sup-id="${c.id}" style="text-align:left; cursor:pointer; border:1.5px solid ${isSel ? 'var(--color-primary)' : 'var(--color-border)'}; background:${isSel ? 'var(--color-primary-soft)' : 'var(--color-surface)'};">
+              <div class="row between">
+                <strong class="small">${c.subject}</strong>
+                ${unread > 0 ? `<span class="badge badge-danger">${unread}</span>` : `<span class="badge ${c.status === 'closed' ? 'badge-danger' : 'badge-verified'}">${c.status}</span>`}
+              </div>
+              <div class="small muted" style="margin-top:4px;">${c.userName} • ${c.assignedAdmin || 'Unassigned'}</div>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-dash-sup-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            supActiveId = btn.getAttribute('data-dash-sup-id');
+            markSupportRead(supActiveId, user);
+            renderSupportDashboard();
+          });
+        });
+
+        const threadRes = getSupportThread(supActiveId, user);
+        if (!threadRes.success) {
+          paneEl.innerHTML = `<div class="small" style="color:var(--color-danger);">${threadRes.error}</div>`;
+          return;
+        }
+        const { conversation, messages } = threadRes.data;
+        paneEl.innerHTML = `
+          <div class="row between" style="border-bottom:1px solid var(--color-border); padding-bottom:10px;">
+            <div>
+              <strong>${conversation.subject}</strong>
+              <div class="small muted">${conversation.userName} (${conversation.userEmail})</div>
+            </div>
+            <div class="row" style="gap:8px;">
+              ${isAdmin ? `
+                <select id="supAssignSelect" class="input" style="padding:6px 10px; font-size:0.82rem; width:auto;">
+                  <option value="">Unassigned</option>
+                  <option value="Tariq Hasan (Admin)" ${conversation.assignedAdmin === 'Tariq Hasan (Admin)' ? 'selected' : ''}>Tariq Hasan (Admin)</option>
+                  <option value="Heritage Desk" ${conversation.assignedAdmin === 'Heritage Desk' ? 'selected' : ''}>Heritage Desk</option>
+                </select>
+              ` : ''}
+              <button id="supStatusToggleBtn" type="button" class="btn btn-outline btn-sm">
+                ${conversation.status === 'closed' ? 'Reopen' : 'Close'}
+              </button>
+            </div>
+          </div>
+          <div id="dashSupMsgs" style="display:flex; flex-direction:column; gap:10px; max-height:280px; overflow-y:auto; padding:8px 0;">
+            ${messages.map((m) => `
+              <div style="align-self:${(isAdmin ? m.senderRole === 'admin' : m.senderRole === 'user') ? 'flex-end' : 'flex-start'}; max-width:82%; padding:10px 12px; border-radius:14px; background:${m.senderRole === 'admin' ? 'var(--color-primary)' : 'var(--color-surface)'}; color:${m.senderRole === 'admin' ? '#FFFFFF' : 'var(--color-text)'}; border:1px solid var(--color-border);">
+                <div class="small" style="font-weight:700; opacity:0.85; margin-bottom:2px;">${m.senderName}</div>
+                ${m.text ? `<div>${m.text}</div>` : ''}
+                ${m.attachment?.dataUrl ? `<img src="${m.attachment.dataUrl}" alt="Attachment" style="max-width:220px; border-radius:8px; margin-top:6px;">` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <form id="dashSupReplyForm" class="stack" style="gap:8px; margin-top:auto;">
+            <div class="row" style="gap:8px; flex-wrap:nowrap;">
+              <input id="dashSupReplyInput" class="input" type="text" placeholder="Write a reply..." />
+              <button type="submit" class="btn btn-primary btn-sm" style="min-height:44px;">Send</button>
+            </div>
+            <input id="dashSupFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="small" />
+            <div id="dashSupErr" class="small" style="color:var(--color-danger); display:none;"></div>
+          </form>
+        `;
+
+        const assignEl = paneEl.querySelector('#supAssignSelect');
+        if (assignEl) {
+          assignEl.addEventListener('change', () => {
+            updateSupportConversation(conversation.id, user, { assignedAdmin: assignEl.value || null });
+            renderSupportDashboard();
+          });
+        }
+        paneEl.querySelector('#supStatusToggleBtn').addEventListener('click', () => {
+          const nextStatus = conversation.status === 'closed' ? 'open' : 'closed';
+          updateSupportConversation(conversation.id, user, { status: nextStatus });
+          renderSupportDashboard();
+        });
+
+        const fileEl = paneEl.querySelector('#dashSupFileInput');
+        const errEl = paneEl.querySelector('#dashSupErr');
+        fileEl.addEventListener('change', () => {
+          const f = fileEl.files[0];
+          const check = validateSupportImageFile(f);
+          if (!check.valid) {
+            errEl.textContent = check.error;
+            errEl.style.display = 'block';
+            fileEl.value = '';
+            supAttachment = null;
+            return;
+          }
+          errEl.style.display = 'none';
+          if (f) {
+            const r = new FileReader();
+            r.onload = () => { supAttachment = { name: f.name, type: f.type, size: f.size, dataUrl: r.result }; };
+            r.readAsDataURL(f);
+          }
+        });
+
+        paneEl.querySelector('#dashSupReplyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = paneEl.querySelector('#dashSupReplyInput').value;
+          const res = sendSupportMessage(conversation.id, user, { text, attachment: supAttachment });
+          if (!res.success) {
+            errEl.textContent = res.error;
+            errEl.style.display = 'block';
+            return;
+          }
+          supAttachment = null;
+          renderSupportDashboard();
+        });
+      };
+
+      document.querySelectorAll('[data-sup-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sup-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          supFilter = btn.getAttribute('data-sup-filter');
+          renderSupportDashboard();
+        });
+      });
+      const supSearch = document.getElementById('supportSearchInput');
+      if (supSearch) {
+        supSearch.addEventListener('input', () => {
+          supQuery = supSearch.value;
+          renderSupportDashboard();
+        });
+      }
+      const dashNewSupBtn = document.getElementById('dashNewSupportBtn');
+      if (dashNewSupBtn) {
+        dashNewSupBtn.addEventListener('click', () => openSupportModal());
+      }
+      window.addEventListener('wh:supportchange', () => {
+        updateSupportBadge();
+        if (views.support && views.support.style.display === 'flex') renderSupportDashboard();
+      });
+      updateSupportBadge();
+
+      showTab(activeTab);
+    });
+  </script>
+</body>
+</html>

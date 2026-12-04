@@ -1,0 +1,91 @@
+rules_version = '2';
+
+// =========================================================
+// Wander & Heritage — Firestore security rules
+// Paste into: Firebase console → Firestore Database → Rules → Publish
+// The admin UID below comes from Authentication → Users.
+// To add another admin, add a comma and another UID in quotes.
+// Anything not listed below is blocked.
+// =========================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.uid in [
+        'tMqClqE77UUjz5lnFJA8W2OtvQz2'
+      ];
+    }
+
+    function isText(value, maxLength) {
+      return value is string && value.size() <= maxLength;
+    }
+
+    function isFilledText(value, maxLength) {
+      return isText(value, maxLength) && value.size() > 0;
+    }
+
+    // ---------- HOTELS ----------
+    // Everyone can read. Only the admin can add, edit or delete.
+    match /hotels/{hotelId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- COMMUNITY POSTS ----------
+    match /communityPosts/{postId} {
+      // Approved posts: everyone. Pending/Rejected: only the author and the admin.
+      allow read: if resource.data.status == 'Approved'
+                  || (signedIn() && resource.data.ownerUid == request.auth.uid)
+                  || isAdmin();
+
+      // Visitors may only create their OWN post, as 'Pending', with sane fields.
+      // The admin may create anything (used by the one-time seed page).
+      allow create: if isAdmin() || (
+        signedIn()
+        && request.resource.data.keys().hasOnly([
+             'author', 'authorRole', 'verified', 'placeId', 'placeName',
+             'type', 'badge', 'title', 'body',
+             'likes', 'comments', 'status', 'ownerUid', 'createdAt', 'createdAtMs'
+           ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.type in ['tip', 'preservation-alert', 'research']
+        && isFilledText(request.resource.data.title, 200)
+        && isFilledText(request.resource.data.body, 5000)
+        && isText(request.resource.data.author, 100)
+        && isText(request.resource.data.authorRole, 60)
+        && isText(request.resource.data.placeId, 100)
+        && isText(request.resource.data.placeName, 200)
+        && isText(request.resource.data.badge, 60)
+        && request.resource.data.verified is bool
+        && request.resource.data.likes == 0
+        && request.resource.data.comments == []
+        && request.resource.data.createdAtMs is int
+      );
+
+      // Approve / reject / delete: admin only.
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- USERS ----------
+    // Each person can read and write only their own profile (document ID = their UID).
+    // The admin can read and delete any profile.
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'updatedAtMs'])
+        && isText(request.resource.data.name, 100)
+        && isText(request.resource.data.email, 200)
+        && isText(request.resource.data.role, 30);
+
+      allow delete: if signedIn() && (request.auth.uid == userId || isAdmin());
+    }
+  }
+}

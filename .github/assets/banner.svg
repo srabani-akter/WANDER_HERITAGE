@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A1A14"/>
+      <stop offset="0.55" stop-color="#5A2A1E"/>
+      <stop offset="1" stop-color="#B44A32"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6EE"/>
+      <stop offset="1" stop-color="#F2D9C6"/>
+    </linearGradient>
+    <linearGradient id="amp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB38A"/>
+      <stop offset="1" stop-color="#E0603F"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB38A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFB38A" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#FF9A6B" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FF9A6B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      .t { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; }
+      .s { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+      .f1 { animation: float 5s ease-in-out infinite; }
+      .f2 { animation: float 6s ease-in-out infinite 1s; }
+      .f3 { animation: float 7s ease-in-out infinite 2s; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#glow)"/>
+
+  <!-- perspective floor -->
+  <g stroke="#FFB38A" stroke-opacity="0.22" stroke-width="1">
+    <line x1="600" y1="250" x2="-200" y2="380"/><line x1="600" y1="250" x2="100" y2="380"/>
+    <line x1="600" y1="250" x2="400" y2="380"/><line x1="600" y1="250" x2="600" y2="380"/>
+    <line x1="600" y1="250" x2="800" y2="380"/><line x1="600" y1="250" x2="1100" y2="380"/>
+    <line x1="600" y1="250" x2="1400" y2="380"/>
+    <line x1="0" y1="290" x2="1200" y2="290"/><line x1="0" y1="320" x2="1200" y2="320"/>
+    <line x1="0" y1="356" x2="1200" y2="356"/>
+  </g>
+  <rect y="250" width="1200" height="130" fill="url(#floor)"/>
+
+  <!-- floating isometric blocks -->
+  <g class="f1" transform="translate(110 70)">
+    <path d="M40 0 L80 22 L40 44 L0 22 Z" fill="#FFB38A"/>
+    <path d="M0 22 L40 44 L40 92 L0 70 Z" fill="#C8553D"/>
+    <path d="M80 22 L40 44 L40 92 L80 70 Z" fill="#8E3524"/>
+  </g>
+  <g class="f2" transform="translate(1030 60) scale(0.7)">
+    <path d="M40 0 L80 22 L40 44 L0 22 Z" fill="#FFE2CF"/>
+    <path d="M0 22 L40 44 L40 92 L0 70 Z" fill="#E0603F"/>
+    <path d="M80 22 L40 44 L40 92 L80 70 Z" fill="#A9402B"/>
+  </g>
+  <g class="f3" transform="translate(1000 200) scale(0.45)">
+    <path d="M40 0 L80 22 L40 44 L0 22 Z" fill="#FFB38A"/>
+    <path d="M0 22 L40 44 L40 92 L0 70 Z" fill="#C8553D"/>
+    <path d="M80 22 L40 44 L40 92 L80 70 Z" fill="#8E3524"/>
+  </g>
+  <g class="f2" transform="translate(150 230) scale(0.4)">
+    <path d="M40 0 L80 22 L40 44 L0 22 Z" fill="#FFE2CF"/>
+    <path d="M0 22 L40 44 L40 92 L0 70 Z" fill="#E0603F"/>
+    <path d="M80 22 L40 44 L40 92 L80 70 Z" fill="#A9402B"/>
+  </g>
+
+  <!-- tagline -->
+  <text x="600" y="92" text-anchor="middle" class="s" font-size="17" letter-spacing="6" fill="#FFC9AE">HERITAGE TOURISM · BANGLADESH</text>
+
+  <!-- extruded 3D title -->
+  <g class="t" font-size="84" text-anchor="middle" filter="url(#shadow)">
+    <text x="600" y="198" fill="#5E2418">Wander &amp; Heritage</text>
+    <text x="599" y="196" fill="#6F2B1D">Wander &amp; Heritage</text>
+    <text x="598" y="194" fill="#7F3222">Wander &amp; Heritage</text>
+    <text x="597" y="192" fill="#8E3926">Wander &amp; Heritage</text>
+    <text x="596" y="190" fill="#9C402B">Wander &amp; Heritage</text>
+    <text x="595" y="188" fill="#A94730">Wander &amp; Heritage</text>
+    <text x="594" y="186" fill="url(#face)">Wander <tspan fill="url(#amp)">&amp;</tspan> Heritage</text>
+  </g>
+
+  <text x="594" y="240" text-anchor="middle" class="s" font-size="21" fill="#F6E3D6">Discover sites · Plan trips · Find guides &amp; stays</text>
+</svg>

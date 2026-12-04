@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin Seed Tool (local only) — Wander &amp; Heritage</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main style="max-width:720px; margin:40px auto; padding:0 16px;">
+    <h1>Admin Seed Tool</h1>
+    <p class="muted">Local only, not deployed. Copies the sample data from the code into Firestore.
+      Safe to run twice: the same IDs are overwritten, not duplicated.</p>
+
+    <section class="card card-pad" style="margin-top:24px;">
+      <h3>1. Sign in as admin</h3>
+      <p class="small muted">The email/password user from Firebase → Authentication → Users.</p>
+      <form id="adminForm">
+        <input id="adminEmail" type="email" class="input-text btn-block" placeholder="Admin email" required autocomplete="username">
+        <input id="adminPassword" type="password" class="input-text btn-block" placeholder="Password" required autocomplete="current-password" style="margin-top:8px;">
+        <button type="submit" class="btn btn-primary" style="margin-top:12px;">Sign in</button>
+        <button type="button" id="signOutBtn" class="btn" style="margin-top:12px;">Sign out</button>
+      </form>
+      <p id="whoAmI" class="small" style="margin-top:12px;">Checking…</p>
+    </section>
+
+    <section class="card card-pad" style="margin-top:16px;">
+      <h3>2. Copy sample data to Firestore</h3>
+      <button type="button" id="seedHotelsBtn" class="btn btn-primary">Copy sample hotels</button>
+      <button type="button" id="seedPostsBtn" class="btn btn-primary">Copy sample community posts</button>
+    </section>
+
+    <pre id="log" class="card card-pad small" style="margin-top:16px; white-space:pre-wrap; min-height:120px;"></pre>
+  </main>
+
+  <script type="module">
+    import { HOTELS } from './js/data/hotels.js';
+    import { COMMUNITY_POSTS } from './js/data/community.js';
+    import * as api from './src/firestoreApi.js';
+    import { describeFirebaseError } from './js/firebase-live.js';
+
+    const logEl = document.getElementById('log');
+    const who = document.getElementById('whoAmI');
+    const log = (msg) => { logEl.textContent += msg + '\n'; };
+
+    async function showWho() {
+      if (!api.isFirebaseConfigured) { who.textContent = '⚠️ Firebase is not configured — check .env and restart npm run dev.'; return null; }
+      const user = await api.whenSignedIn();
+      who.textContent = user.isAnonymous
+        ? `Anonymous visitor (UID ${user.uid}). Sign in as admin to copy data.`
+        : `✅ Admin: ${user.email} (UID ${user.uid})`;
+      return user;
+    }
+
+    document.getElementById('adminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api.signInAdmin(document.getElementById('adminEmail').value.trim(),
+                              document.getElementById('adminPassword').value);
+        log('Signed in.');
+      } catch (err) {
+        log('❌ Sign-in failed: ' + (err.code || err.message));
+      }
+      document.getElementById('adminPassword').value = '';
+      showWho();
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      await api.signOutAdmin();
+      log('Signed out.');
+      showWho();
+    });
+
+    document.getElementById('seedHotelsBtn').addEventListener('click', async () => {
+      let ok = 0;
+      for (const hotel of HOTELS) {
+        try { await api.addHotel(hotel); ok++; log(`✓ hotel ${hotel.id}`); }
+        catch (err) { log(`❌ hotel ${hotel.id}: ${describeFirebaseError(err)}`); }
+      }
+      log(`Done: ${ok} of ${HOTELS.length} hotels copied.`);
+    });
+
+    document.getElementById('seedPostsBtn').addEventListener('click', async () => {
+      const user = await api.whenSignedIn();
+      let ok = 0;
+      for (const { id, ...post } of COMMUNITY_POSTS) {
+        try {
+          await api.setCommunityPost(id, { ...post, ownerUid: user.uid, createdAtMs: Date.parse(post.createdAt) || Date.now() });
+          ok++; log(`✓ post ${id}`);
+        } catch (err) { log(`❌ post ${id}: ${describeFirebaseError(err)}`); }
+      }
+      log(`Done: ${ok} of ${COMMUNITY_POSTS.length} posts copied.`);
+    });
+
+    showWho();
+  </script>
+</body>
+</html>

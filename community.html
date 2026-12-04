@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heritage Preservation Community — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="community.eyebrow">Protect • Respect • Preserve</span>
+        <h1 data-i18n="community.title">Cultural Heritage &amp; Ecological Preservation Hub</h1>
+        <p class="lead" style="max-width:740px;" data-i18n="community.lead">
+          An open platform uniting registered travelers, certified local guides, and verified academic researchers in documenting, safeguarding, and celebrating Bangladesh’s irreplaceable heritage.
+        </p>
+
+        <div class="row" style="margin-top:20px; gap:12px;">
+          <button id="openSubmitModalBtn" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span data-i18n="community.submitBtn">Submit Field Update / Preservation Report</span>
+          </button>
+          <a href="#guidelines" class="btn btn-outline" data-i18n="community.guidelinesBtn">Read Conservation Guidelines</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <!-- Filter Tabs -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button class="chip active" data-com-filter="all" data-i18n="community.allSubmissions">All Submissions</button>
+          <button class="chip" data-com-filter="research">🔬 <span data-i18n="community.researcherSurveys">Researcher Surveys</span></button>
+          <button class="chip" data-com-filter="preservation-alert">⚠️ <span data-i18n="community.ecoAlerts">Eco &amp; Site Alerts</span></button>
+          <button class="chip" data-com-filter="tip">💡 <span data-i18n="community.travelerTips">Traveler &amp; Guide Tips</span></button>
+        </div>
+        <div class="filter-group">
+          <span id="postCountLabel" class="small muted" style="font-weight:600;">Posts</span>
+        </div>
+      </div>
+
+      <!-- Feed Grid -->
+      <div id="communityFeedGrid" class="stack" style="gap:var(--space-lg);">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Preservation Guidelines Section -->
+      <div id="guidelines" class="card card-pad" style="margin-top:var(--space-3xl); background:var(--color-surface); border-left:6px solid var(--color-primary);">
+        <h2 style="font-size:1.8rem; margin-bottom:12px;">The Wander &amp; Heritage Conservation Code</h2>
+        <p style="font-size:1.05rem; margin-bottom:20px;">
+          All visitors, researchers, and tour operators across Bangladesh are urged to adhere strictly to the national cultural and ecological heritage protocol:
+        </p>
+        <div class="grid-3" style="gap:20px;">
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--color-primary); display:block; margin-bottom:6px;">1. Never Touch Terracotta</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              Ancient baked clay panels (Kantajew, Paharpur, Puthia) carry fragile surface minerals. Skin oils and physical pressure accelerate erosion.
+            </p>
+          </div>
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--color-primary); display:block; margin-bottom:6px;">2. Zero Coral Extraction</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              Saint Martin’s living and dead corals protect the coastline from wave impact. Never purchase coral crafts or remove beach stones.
+            </p>
+          </div>
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--color-primary); display:block; margin-bottom:6px;">3. Indigenous Respect</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              In Sajek, Bandarban, and Sylhet hills, obtain permission before photographing tribal families. Support community-managed artisans directly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Report Modal -->
+  <div id="submitPostModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 style="color:var(--color-primary); font-family:var(--font-serif); margin-bottom:2px;">Submit Preservation Report</h3>
+          <div class="small muted">Share archaeological notes, eco-alerts, or visitor advice</div>
+        </div>
+        <button id="closeSubmitModalBtn" class="icon-btn">&times;</button>
+      </div>
+
+      <form id="submitPostForm" class="modal-body stack">
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Report Category</label>
+          <select id="postType" class="input-select btn-block" required>
+            <option value="tip">💡 Traveler / Guide Practical Tip</option>
+            <option value="preservation-alert">⚠️ Conservation &amp; Eco-Alert</option>
+            <option value="research">🔬 Archaeological / Field Survey Report</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Related Destination</label>
+          <select id="postPlace" class="input-select btn-block" required>
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Report Title</label>
+          <input type="text" id="postTitle" class="input-text btn-block" placeholder="e.g. Salt efflorescence on northern sanctum wall" required>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Detailed Observations &amp; Evidence</label>
+          <textarea id="postBody" class="input-text btn-block" rows="5" placeholder="Describe the physical condition, specific location within the site, dates observed, or proposed remedial steps..." required></textarea>
+        </div>
+
+        <div class="card card-pad" style="background:var(--color-surface-alt); padding:12px; font-size:0.8rem; color:var(--color-text-faint);">
+          ℹ️ Submissions undergo administrative moderation before appearing publicly on the platform to maintain authentic documentation standards.
+        </div>
+
+        <div class="modal-footer" style="padding:0; border:none; margin-top:8px;">
+          <button type="button" id="cancelPostBtn" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Dispatch for Moderation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submission Queued Toast -->
+  <div id="postSuccessModal" class="modal-backdrop">
+    <div class="modal-dialog center" style="max-width:440px; padding:32px 24px;">
+      <div style="width:60px; height:60px; border-radius:50%; background:var(--color-success-soft); color:var(--color-success); display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 style="margin-bottom:8px;">Report Submitted for Review</h3>
+      <p class="small muted" style="margin-bottom:18px;">
+        Thank you for contributing to Bangladesh heritage conservation! Your submission has been saved to the queue and will be reviewed by the Platform Administrator.
+      </p>
+      <button id="closeSuccessBtn" class="btn btn-primary btn-sm">Got It</button>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { DESTINATIONS } from './js/data/destinations.js';
+    import { getCommunitySubmissions, submitCommunityContribution } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations } from './js/services/i18n.js';
+    import { getFirestoreApi, escapeDeep, describeFirebaseError } from './js/firebase-live.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('community.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => applyDomTranslations(getLanguage()));
+
+      const user = getCurrentUser();
+      let activeFilter = 'all';
+      // Firestore posts (null = Firebase not available → use local data as before)
+      let livePosts = null;
+
+      // Populate Destination Select
+      const placeSelect = document.getElementById('postPlace');
+      DESTINATIONS.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = `${d.name} (${d.district})`;
+        placeSelect.appendChild(opt);
+      });
+
+      const renderFeed = () => {
+        const posts = livePosts
+          ? livePosts.filter(p => activeFilter === 'all' || p.type === activeFilter || p.status === activeFilter)
+          : getCommunitySubmissions(activeFilter);
+        const grid = document.getElementById('communityFeedGrid');
+        const countLabel = document.getElementById('postCountLabel');
+
+        countLabel.textContent = `${posts.length} published contribution(s)`;
+
+        if (posts.length === 0) {
+          grid.innerHTML = `<div class="card card-pad center">No posts in this category yet.</div>`;
+          return;
+        }
+
+        grid.innerHTML = posts.map(p => {
+          const roleBadgeClass = p.authorRole?.includes('Researcher') ? 'badge-researcher' : p.authorRole?.includes('Guide') ? 'badge-guide' : 'badge-traveler';
+          return `
+            <article class="card card-pad">
+              <div class="row between" style="margin-bottom:12px;">
+                <div class="row" style="gap:10px;">
+                  <span class="badge ${roleBadgeClass}">${p.badge || p.type}</span>
+                  <strong style="color:var(--color-primary);">${p.author}</strong>
+                  <span class="small muted">(${p.authorRole || 'Community Contributor'})</span>
+                  ${p.status === 'Pending' ? '<span class="badge">Pending review</span>' : ''}
+                </div>
+                <div class="small muted">Published: ${p.createdAt}</div>
+              </div>
+
+              <h3 style="margin-bottom:8px; font-size:1.35rem; color:var(--color-primary);">${p.title}</h3>
+              <div class="small muted" style="margin-bottom:12px;">
+                📍 <strong>Site:</strong> ${p.placeName || p.placeId}
+              </div>
+
+              <p style="line-height:1.65; margin-bottom:16px;">${p.body}</p>
+
+              <div class="row between" style="padding-top:12px; border-top:1px solid var(--color-border-subtle); font-size:0.88rem;">
+                <div class="row" style="gap:16px;">
+                  <span style="color:var(--color-accent); font-weight:600;">❤️ ${p.likes || 0} Helpful Reactions</span>
+                  <span class="small muted">💬 ${(p.comments || []).length} Comments</span>
+                </div>
+                <a href="destination-detail.html?id=${p.placeId}" class="small" style="font-weight:600;">View Destination Details &rarr;</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      };
+
+      // Filter Chips
+      document.querySelectorAll('[data-com-filter]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('[data-com-filter]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeFilter = chip.getAttribute('data-com-filter');
+          renderFeed();
+        });
+      });
+
+      // Modal handling
+      const modal = document.getElementById('submitPostModal');
+      const successModal = document.getElementById('postSuccessModal');
+      const openBtn = document.getElementById('openSubmitModalBtn');
+      const closeBtn = document.getElementById('closeSubmitModalBtn');
+      const cancelBtn = document.getElementById('cancelPostBtn');
+      const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+      const form = document.getElementById('submitPostForm');
+
+      openBtn.addEventListener('click', () => modal.classList.add('open'));
+      const closeModal = () => modal.classList.remove('open');
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      closeSuccessBtn.addEventListener('click', () => successModal.classList.remove('open'));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const type = document.getElementById('postType').value;
+        const placeId = document.getElementById('postPlace').value;
+        const placeObj = DESTINATIONS.find(d => d.id === placeId);
+        const title = document.getElementById('postTitle').value.trim();
+        const body = document.getElementById('postBody').value.trim();
+
+        let badge = 'Visitor Tip';
+        if (type === 'research') badge = 'Archaeological Survey';
+        else if (type === 'preservation-alert') badge = 'Eco-Alert';
+
+        const postData = {
+          author: user?.name || 'Community Member',
+          authorRole: user?.role === 'researcher' ? 'Verified Researcher' : user?.role === 'guide' ? 'Verified Local Guide' : 'Registered Traveler',
+          verified: user?.role === 'researcher' || user?.role === 'guide',
+          placeId,
+          placeName: placeObj ? placeObj.name : placeId,
+          type,
+          badge,
+          title,
+          body
+        };
+
+        const api = livePosts ? await getFirestoreApi() : null;
+        if (api) {
+          try {
+            await api.addCommunityPost(postData);   // the live listener re-draws the feed
+          } catch (err) {
+            alert('Could not save your post: ' + describeFirebaseError(err));
+            return;                                // keep the form open so nothing typed is lost
+          }
+        } else {
+          submitCommunityContribution(postData);    // old local behaviour
+        }
+
+        closeModal();
+        form.reset();
+        successModal.classList.add('open');
+        renderFeed();
+      });
+
+      renderFeed();
+
+      // REALTIME: switch to Firestore when available; otherwise keep local data.
+      getFirestoreApi().then((api) => {
+        if (!api) return;
+        api.watchCommunityFeed(
+          (posts) => { livePosts = posts.map(escapeDeep); renderFeed(); },
+          (err) => {
+            console.warn('[Firebase] Community feed:', describeFirebaseError(err));
+            livePosts = null;   // fall back to local data
+            renderFeed();
+          },
+        );
+      });
+    });
+  </script>
+</body>
+</html>

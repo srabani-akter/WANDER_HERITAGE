@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Geographic Map — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    .map-page-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      height: calc(100vh - var(--nav-height));
+    }
+    .map-sidebar {
+      background: var(--color-surface);
+      border-right: 1px solid var(--color-border);
+      overflow-y: auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #interactiveMap {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .map-dest-item {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .map-dest-item:hover, .map-dest-item.active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-soft);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 860px) {
+      .map-page-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      #interactiveMap {
+        height: 60vh;
+      }
+      .map-sidebar {
+        max-height: 40vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="map-page-layout">
+    <!-- Map Sidebar -->
+    <aside class="map-sidebar">
+      <div>
+        <h3 style="font-size:1.3rem; margin-bottom:4px;" data-i18n="map.title">Interactive Map</h3>
+        <p class="small muted" style="margin-bottom:12px;" data-i18n="map.subtitle">Real geographic coordinates across Bangladesh.</p>
+        <input type="text" id="mapSearchInput" class="input-text btn-block" data-i18n-placeholder="map.searchPlaceholder" placeholder="Filter map markers...">
+      </div>
+
+      <!-- Sector Quick Filters -->
+      <div class="row" style="gap:6px;">
+        <button class="chip active" data-map-sector="all" style="font-size:0.75rem; padding:4px 10px;" data-i18n="map.allSectors">All Sectors</button>
+        <button class="chip" data-map-sector="sea-coastal" style="font-size:0.75rem; padding:4px 10px;">🌊 <span data-i18n="map.sea">Sea</span></button>
+        <button class="chip" data-map-sector="hill-nature" style="font-size:0.75rem; padding:4px 10px;">⛰️ <span data-i18n="map.hills">Hills</span></button>
+        <button class="chip" data-map-sector="historical-heritage" style="font-size:0.75rem; padding:4px 10px;">🏛️ <span data-i18n="map.heritage">Heritage</span></button>
+      </div>
+
+      <div id="mapDestCount" class="small muted" style="font-weight:600;">Pinned places: 0</div>
+
+      <!-- Places List in Sidebar -->
+      <div id="mapSidebarList" class="stack" style="gap:8px;">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+
+    <!-- Geographic Leaflet Map -->
+    <div id="interactiveMap"></div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { DESTINATIONS } from './js/data/destinations.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, localizeDivision, t } from './js/services/i18n.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('map.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+
+      // Initialize Leaflet Map
+      const map = L.map('interactiveMap').setView([23.8103, 90.4125], 7);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      const markerLayerGroup = L.featureGroup().addTo(map);
+      const markerMap = {};
+
+      let activeSector = 'all';
+      let searchQuery = '';
+
+      // Create Custom SVG Pin Icons for each Sector
+      const createCustomIcon = (sector) => {
+        let color = '#C56B4B'; // Terracotta Heritage
+        if (sector === 'sea-coastal') color = '#1A6B85'; // Blue Sea
+        else if (sector === 'hill-nature') color = '#2D7350'; // Green Hills
+
+        return L.divIcon({
+          className: 'custom-map-marker',
+          html: `
+            <div style="background-color:${color}; width:28px; height:28px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid #FFFFFF; box-shadow:0 3px 8px rgba(0,0,0,0.3);">
+              <div style="width:10px; height:10px; background:#FFFFFF; border-radius:50%; transform:rotate(45deg);"></div>
+            </div>
+          `,
+          iconSize: [28, 28],
+          iconAnchor: [14, 28],
+          popupAnchor: [0, -28]
+        });
+      };
+
+      const renderMarkersAndList = () => {
+        markerLayerGroup.clearLayers();
+
+        const filtered = DESTINATIONS.filter(d => {
+          if (activeSector !== 'all' && d.sector !== activeSector) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const mName = d.name.toLowerCase().includes(q) || (d.nameBn && d.nameBn.includes(q));
+            const mLoc = d.district.toLowerCase().includes(q) || d.division.toLowerCase().includes(q);
+            if (!mName && !mLoc) return false;
+          }
+          return true;
+        });
+
+        const lang = getLanguage();
+        document.getElementById('mapDestCount').textContent = lang === 'bn'
+          ? `মানচিত্রে ${filtered.length}টি স্থান দেখানো হচ্ছে`
+          : `Showing ${filtered.length} locations on map`;
+
+        const sidebarList = document.getElementById('mapSidebarList');
+        sidebarList.innerHTML = '';
+
+        filtered.forEach(d => {
+          if (!d.lat || !d.lng) return;
+
+          const photo = d.images && d.images[0] ? d.images[0].src : null;
+          const icon = createCustomIcon(d.sector);
+          const title = getLocalizedName(d, lang);
+          const popupImgHtml = photo
+            ? `<img src="${photo}" alt="${title}" loading="lazy" width="220" height="100" style="width:100%; height:100px; object-fit:cover; border-radius:6px; margin-bottom:8px;" onerror="this.style.display='none'">`
+            : `<div style="padding:10px; border-radius:6px; background:var(--color-surface-alt); text-align:center; font-weight:600; font-size:0.8rem; margin-bottom:8px;">${title}</div>`;
+
+          const marker = L.marker([d.lat, d.lng], { icon })
+            .bindPopup(`
+              <div style="max-width:220px; font-family:var(--font-sans);">
+                ${popupImgHtml}
+                <div style="font-weight:700; font-size:0.95rem; color:var(--color-primary); margin-bottom:2px;">${title}</div>
+                <div style="font-size:0.75rem; color:var(--color-text-faint); margin-bottom:6px;">📍 ${d.district} • ${d.subcategory}</div>
+                <p style="font-size:0.8rem; line-height:1.4; margin-bottom:8px;">${d.summary.substring(0, 75)}...</p>
+                <a href="destination-detail.html?id=${d.id}" class="btn btn-primary btn-sm" style="font-size:0.75rem; padding:4px 10px; width:100%; text-align:center;">${t('common.viewDetails', lang)}</a>
+              </div>
+            `);
+
+          markerLayerGroup.addLayer(marker);
+          markerMap[d.id] = marker;
+
+          // Sidebar Item
+          const item = document.createElement('div');
+          item.className = 'map-dest-item';
+          item.innerHTML = `
+            <div class="row between">
+              <strong>${title}</strong>
+              <span class="badge badge-${d.sector.split('-')[0]}" style="font-size:0.65rem;">${d.subcategory}</span>
+            </div>
+            <div class="small muted">📍 ${d.district}, ${localizeDivision(d.division, lang)}</div>
+          `;
+          item.addEventListener('click', () => {
+            document.querySelectorAll('.map-dest-item').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+            map.flyTo([d.lat, d.lng], 12, { duration: 1.2 });
+            marker.openPopup();
+          });
+          sidebarList.appendChild(item);
+        });
+
+        if (markerLayerGroup.getLayers().length > 0 && !searchQuery) {
+          map.fitBounds(markerLayerGroup.getBounds().pad(0.1));
+        }
+      };
+
+      // Sector Filter Buttons
+      document.querySelectorAll('[data-map-sector]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('[data-map-sector]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeSector = chip.getAttribute('data-map-sector');
+          renderMarkersAndList();
+        });
+      });
+
+      // Search Filter
+      document.getElementById('mapSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderMarkersAndList();
+      });
+
+      renderMarkersAndList();
+      window.addEventListener('wh:langchange', () => {
+        applyDomTranslations(getLanguage());
+        renderMarkersAndList();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "_comment": "TEMPORARY MOCK DATA — replace with GET /api/community. Sample posts written as example content, not real users.",
+  "success": true,
+  "data": [
+    { "id": "c1", "author": "Sample traveller", "sample": true, "placeId": "panam-city", "type": "tip", "title": "Stay on the street at Panam", "body": "Many houses are fragile. Photograph from the street and avoid climbing on balconies or walls.", "createdAt": "2026-10-02" },
+    { "id": "c2", "author": "Sample traveller", "sample": true, "placeId": "sixty-dome-mosque", "type": "tip", "title": "Combine Bagerhat sites in one day", "body": "The Sixty Dome Mosque and Khan Jahan Ali's mausoleum can be visited together. Carry water and dress modestly.", "createdAt": "2026-09-18" },
+    { "id": "c3", "author": "Sample traveller", "sample": true, "placeId": "lalbagh-fort", "type": "correction", "title": "Opening hours update needed", "body": "Hours shown elsewhere online differ. Please check with the site office before visiting.", "createdAt": "2026-08-30" }
+  ],
+  "meta": { "source": "mock" }
+}

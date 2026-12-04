@@ -1,0 +1,23 @@
+{
+  "_comment": "TEMPORARY MOCK DATA — replace with GET /api/lookups. Filter options for categories, divisions and periods.",
+  "success": true,
+  "data": {
+    "categories": [
+      { "id": "archaeological", "label": "Archaeological" },
+      { "id": "mosques", "label": "Mosques" },
+      { "id": "temples", "label": "Temples" },
+      { "id": "forts-palaces", "label": "Forts & Palaces" },
+      { "id": "colonial", "label": "Colonial" },
+      { "id": "shrines", "label": "Shrines" }
+    ],
+    "periods": [
+      { "id": "ancient", "label": "Ancient & Buddhist" },
+      { "id": "sultanate", "label": "Sultanate" },
+      { "id": "mughal", "label": "Mughal" },
+      { "id": "colonial", "label": "Colonial" }
+    ],
+    "divisions": ["Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"],
+    "interests": ["Architecture", "History", "Photography", "Religious sites", "Museums", "Food", "Crafts", "Rivers"]
+  },
+  "meta": { "source": "mock" }
+}

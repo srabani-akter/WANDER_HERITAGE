@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Cost Calculator (৳) — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="calculator.eyebrow">Trip Expense Planning</span>
+        <h1 data-i18n="calculator.title">Bangladesh Travel Cost Calculator</h1>
+        <p class="lead" style="max-width:740px;" data-i18n="calculator.lead">
+          Plan your travel budget with transparent expense categories in Bangladeshi Taka (৳). Includes live formulas for transport, stays, food, and certified guide rates.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <div class="detail-layout">
+        <!-- Form Inputs Column -->
+        <div class="card card-pad stack" style="gap:var(--space-xl);">
+          <div class="row between">
+            <h3 style="margin-bottom:0;" data-i18n="calculator.paramsTitle">Expense Parameters</h3>
+            <button id="resetCalcBtn" class="btn btn-ghost btn-sm" data-i18n="calculator.resetBtn">Reset to Defaults</button>
+          </div>
+
+          <!-- Trip Scope -->
+          <div class="grid-2" style="gap:16px;">
+            <div>
+              <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.durationLabel">Duration (Days)</label>
+              <input type="number" id="calcDays" class="input-text btn-block" min="1" max="30" value="3">
+              <span class="small muted"><span data-i18n="calculator.nightsLabel">Nights:</span> <strong id="calcNightsLabel">2</strong></span>
+            </div>
+            <div>
+              <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.visitorsLabel">Number of Visitors</label>
+              <input type="number" id="calcVisitors" class="input-text btn-block" min="1" max="50" value="2">
+              <span class="small muted"><span data-i18n="calculator.roomsLabel">Rooms needed:</span> <strong id="calcRoomsLabel">1</strong></span>
+            </div>
+          </div>
+
+          <!-- Transportation -->
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.transportLabel">Transportation Category</label>
+            <div class="grid-2" style="gap:12px;">
+              <select id="calcTransportPreset" class="input-select btn-block">
+                <option value="1800">Intercity Train / Non-AC Bus (~৳1,800 total)</option>
+                <option value="3600" selected>Highway AC Bus / Sedan (~৳3,600 total)</option>
+                <option value="7500">Private Microbus / Chander Gari 4WD (~৳7,500 total)</option>
+                <option value="16000">Domestic Flights (Return for Group)</option>
+                <option value="custom">Custom Transport Amount</option>
+              </select>
+              <input type="number" id="calcTransportCustom" class="input-text btn-block" value="3600" placeholder="Transport Cost (৳)">
+            </div>
+          </div>
+
+          <!-- Accommodation -->
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.hotelLabel">Accommodation &amp; Stays Tier</label>
+            <div class="grid-2" style="gap:12px;">
+              <select id="calcHotelPreset" class="input-select btn-block">
+                <option value="2000">Budget Tourist Lodge (৳2,000 / room / night)</option>
+                <option value="4500" selected>Mid-Tier Resort / Heritage Stay (৳4,500 / room / night)</option>
+                <option value="9500">Premium Luxury Eco-Resort (৳9,500 / room / night)</option>
+                <option value="custom">Custom Room Rate</option>
+              </select>
+              <input type="number" id="calcHotelCustom" class="input-text btn-block" value="4500" placeholder="Room Night Rate (৳)">
+            </div>
+          </div>
+
+          <!-- Food & Meals -->
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.foodLabel">Meals &amp; Food per Person / Day (৳)</label>
+            <input type="number" id="calcFood" class="input-text btn-block" min="300" max="5000" value="800">
+            <span class="small muted" data-i18n="calculator.foodHint">Covers breakfast, regional lunch (e.g. bamboo chicken, freshwater fish), and dinner.</span>
+          </div>
+
+          <!-- Certified Guide Services -->
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.guideLabel">Certified Local Guide Daily Rate (৳)</label>
+            <div class="grid-2" style="gap:12px;">
+              <select id="calcGuidePreset" class="input-select btn-block">
+                <option value="0">No Guide Needed (Self-guided)</option>
+                <option value="2200" selected>Registered Local Guide (৳2,200 / day)</option>
+                <option value="2800">Senior Cultural / Archaeologist Guide (৳2,800 / day)</option>
+              </select>
+              <input type="number" id="calcGuideCustom" class="input-text btn-block" value="2200">
+            </div>
+          </div>
+
+          <!-- Activities, Boats & Permits -->
+          <div class="grid-2" style="gap:16px;">
+            <div>
+              <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.activitiesLabel">Activities &amp; Boat Rentals (৳)</label>
+              <input type="number" id="calcActivities" class="input-text btn-block" value="1500" placeholder="e.g. boat hire, speedboats">
+            </div>
+            <div>
+              <label class="small" style="font-weight:600; display:block; margin-bottom:4px;" data-i18n="calculator.bufferLabel">Contingency / Buffer (৳)</label>
+              <input type="number" id="calcBuffer" class="input-text btn-block" value="1000" placeholder="Emergency cushion">
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown Column -->
+        <div>
+          <div class="card card-pad detail-sidebar-card stack">
+            <span class="eyebrow" style="margin-bottom:0;" data-i18n="calculator.breakdownEyebrow">Calculated Breakdown</span>
+            <div style="background:var(--color-primary-soft); padding:20px; border-radius:var(--radius-md); text-align:center; border:1px solid var(--color-primary);">
+              <div class="small muted" data-i18n="calculator.totalEstTitle">Total Estimated Budget</div>
+              <div id="displayTotal" style="font-size:2.4rem; font-weight:700; color:var(--color-primary); margin:6px 0;">৳0</div>
+              <div id="displayPerPerson" class="small" style="font-weight:600; color:var(--color-accent);">৳0 per person</div>
+            </div>
+
+            <!-- Itemized Table -->
+            <ul class="fact-list" style="margin-top:12px;">
+              <li class="fact-item">
+                <span class="fact-label">🚗 <span data-i18n="calculator.itemTransport">Transportation</span></span>
+                <span id="outTransport" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label">🏨 <span data-i18n="calculator.itemHotel">Stays &amp; Rooms</span></span>
+                <span id="outHotel" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label">🍲 <span data-i18n="calculator.itemFood">Meals &amp; Dining</span></span>
+                <span id="outFood" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label">🧭 <span data-i18n="calculator.itemGuide">Certified Guide</span></span>
+                <span id="outGuide" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label">⛵ <span data-i18n="calculator.itemActivities">Activities &amp; Boats</span></span>
+                <span id="outActivities" class="fact-value">৳0</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label">🛡️ <span data-i18n="calculator.itemBuffer">Buffer / Misc</span></span>
+                <span id="outBuffer" class="fact-value">৳0</span>
+              </li>
+            </ul>
+
+            <div class="card card-pad" style="background:var(--color-surface-alt); font-size:0.8rem; line-height:1.5; color:var(--color-text-faint); margin-top:12px;" data-i18n="calculator.disclaimer">
+              All calculations represent planning estimates based on standard regional rates. Wander &amp; Heritage does not set prices or charge travel fees.
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+              <a href="planner.html" class="btn btn-primary btn-block" data-i18n="calculator.transferPlanner">Transfer to Tour Planner</a>
+              <button id="copyBreakdownBtn" class="btn btn-outline btn-block" data-i18n="calculator.copySummary">Copy Cost Summary</button>
+            </div>
+            <div id="copySuccessMsg" class="small" style="color:var(--color-success); font-weight:600; text-align:center; display:none;">✓ Copied to clipboard!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { getLanguage, applyDomTranslations } from './js/services/i18n.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('calculator.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => applyDomTranslations(getLanguage()));
+
+      const formatBDT = (num) => '৳' + Math.round(num).toLocaleString('en-IN');
+
+      const daysInput = document.getElementById('calcDays');
+      const visitorsInput = document.getElementById('calcVisitors');
+      const nightsLabel = document.getElementById('calcNightsLabel');
+      const roomsLabel = document.getElementById('calcRoomsLabel');
+
+      const transPreset = document.getElementById('calcTransportPreset');
+      const transCustom = document.getElementById('calcTransportCustom');
+
+      const hotelPreset = document.getElementById('calcHotelPreset');
+      const hotelCustom = document.getElementById('calcHotelCustom');
+
+      const foodInput = document.getElementById('calcFood');
+
+      const guidePreset = document.getElementById('calcGuidePreset');
+      const guideCustom = document.getElementById('calcGuideCustom');
+
+      const actInput = document.getElementById('calcActivities');
+      const bufferInput = document.getElementById('calcBuffer');
+
+      const calculate = () => {
+        const days = Math.max(1, Number(daysInput.value) || 1);
+        const visitors = Math.max(1, Number(visitorsInput.value) || 1);
+        const nights = Math.max(0, days - 1);
+        const rooms = Math.ceil(visitors / 2);
+
+        nightsLabel.textContent = nights;
+        roomsLabel.textContent = rooms;
+
+        // Transport
+        const transport = Number(transCustom.value) || 0;
+
+        // Hotel
+        const roomRate = Number(hotelCustom.value) || 0;
+        const hotelTotal = roomRate * rooms * nights;
+
+        // Food
+        const foodDaily = Number(foodInput.value) || 0;
+        const foodTotal = foodDaily * visitors * days;
+
+        // Guide
+        const guideDaily = Number(guideCustom.value) || 0;
+        const guideTotal = guideDaily * days;
+
+        // Activities & Buffer
+        const activities = Number(actInput.value) || 0;
+        const buffer = Number(bufferInput.value) || 0;
+
+        const grandTotal = transport + hotelTotal + foodTotal + guideTotal + activities + buffer;
+        const perPerson = grandTotal / visitors;
+
+        // Output to UI
+        document.getElementById('displayTotal').textContent = formatBDT(grandTotal);
+        document.getElementById('displayPerPerson').textContent = `${formatBDT(perPerson)} per person (${visitors} travelers)`;
+        document.getElementById('outTransport').textContent = formatBDT(transport);
+        document.getElementById('outHotel').textContent = formatBDT(hotelTotal);
+        document.getElementById('outFood').textContent = formatBDT(foodTotal);
+        document.getElementById('outGuide').textContent = formatBDT(guideTotal);
+        document.getElementById('outActivities').textContent = formatBDT(activities);
+        document.getElementById('outBuffer').textContent = formatBDT(buffer);
+
+        return { grandTotal, perPerson, transport, hotelTotal, foodTotal, guideTotal, activities, buffer, days, visitors, nights };
+      };
+
+      // Presets handling
+      transPreset.addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') transCustom.value = e.target.value;
+        calculate();
+      });
+
+      hotelPreset.addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') hotelCustom.value = e.target.value;
+        calculate();
+      });
+
+      guidePreset.addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') guideCustom.value = e.target.value;
+        calculate();
+      });
+
+      // Recalculate on any input change
+      [daysInput, visitorsInput, transCustom, hotelCustom, foodInput, guideCustom, actInput, bufferInput].forEach(inp => {
+        inp.addEventListener('input', calculate);
+      });
+
+      // Reset
+      document.getElementById('resetCalcBtn').addEventListener('click', () => {
+        daysInput.value = 3;
+        visitorsInput.value = 2;
+        transPreset.value = '3600';
+        transCustom.value = 3600;
+        hotelPreset.value = '4500';
+        hotelCustom.value = 4500;
+        foodInput.value = 800;
+        guidePreset.value = '2200';
+        guideCustom.value = 2200;
+        actInput.value = 1500;
+        bufferInput.value = 1000;
+        calculate();
+      });
+
+      // Copy Summary
+      document.getElementById('copyBreakdownBtn').addEventListener('click', () => {
+        const c = calculate();
+        const text = `Wander & Heritage — Travel Cost Estimate:
+Total Days: ${c.days} | Travelers: ${c.visitors} | Nights: ${c.nights}
+• Transportation: ${formatBDT(c.transport)}
+• Accommodation: ${formatBDT(c.hotelTotal)}
+• Food & Dining: ${formatBDT(c.foodTotal)}
+• Guide Fee: ${formatBDT(c.guideTotal)}
+• Activities & Boats: ${formatBDT(c.activities)}
+• Buffer / Contingency: ${formatBDT(c.buffer)}
+--------------------------------------
+Estimated Total: ${formatBDT(c.grandTotal)} (${formatBDT(c.perPerson)} per person)`;
+
+        navigator.clipboard.writeText(text).then(() => {
+          const msg = document.getElementById('copySuccessMsg');
+          msg.style.display = 'block';
+          setTimeout(() => { msg.style.display = 'none'; }, 3000);
+        });
+      });
+
+      calculate();
+    });
+  </script>
+</body>
+</html>

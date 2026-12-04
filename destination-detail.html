@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination Details — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <!-- Leaflet CSS for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="container section" style="padding-top: var(--space-xl);">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" style="margin-bottom: 20px;">
+      <div class="row small muted" style="gap:8px;">
+        <a href="index.html" data-i18n="detail.breadcrumbHome">Home</a> &rsaquo;
+        <a href="sites.html" data-i18n="detail.breadcrumbDest">Destinations</a> &rsaquo;
+        <span id="crumbSector">Sector</span> &rsaquo;
+        <span id="crumbName" style="color:var(--color-text); font-weight:600;">Destination</span>
+      </div>
+    </nav>
+
+    <!-- Error container if destination not found -->
+    <div id="destNotFound" class="card card-pad center" style="display:none; padding:60px 20px;">
+      <h2 data-i18n="detail.notFoundTitle">Destination Not Found</h2>
+      <p class="muted" data-i18n="detail.notFoundDesc">The destination record you requested could not be located in our verified directory.</p>
+      <a href="sites.html" class="btn btn-primary" style="margin-top:16px;" data-i18n="detail.browseAll">Browse All Destinations</a>
+    </div>
+
+    <!-- Main Destination Content Container -->
+    <div id="destContent">
+      <!-- Hero Banner & Gallery -->
+      <div class="detail-hero" id="detailHeroWrap">
+        <div id="detailHeroMedia" style="width:100%; height:100%;"></div>
+        <div class="detail-hero-overlay">
+          <div class="row between" style="margin-bottom: 12px;">
+            <div class="row" style="gap:8px;">
+              <span id="detailSectorBadge" class="badge">Sector</span>
+              <span id="detailSubcatBadge" class="badge" style="background:rgba(255,255,255,0.2); color:#FFFFFF;">Subcategory</span>
+              <span id="detailVerifiedBadge" class="badge badge-verified">✓ Verified</span>
+            </div>
+            <button id="detailFavBtn" class="dest-fav-btn" style="position:static;" title="Save to favorites">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+          <h1 id="detailTitle">Destination Name</h1>
+          <div class="row" style="gap:16px; font-size:1.05rem; color:rgba(255,255,255,0.9);">
+            <span id="detailBnTitle" class="bn">বাংলা নাম</span>
+            <span>•</span>
+            <span id="detailLocation">District, Division</span>
+          </div>
+        </div>
+      </div>
+      <div id="detailGalleryThumbs" class="detail-gallery-thumbs" style="display:none; margin-top:-20px; margin-bottom:24px;"></div>
+
+      <!-- Detail Body Grid -->
+      <div class="detail-layout">
+        <!-- Main Content Column -->
+        <div class="stack" style="gap:var(--space-2xl);">
+          <!-- Overview & Description -->
+          <div class="card card-pad">
+            <h2 style="margin-bottom:14px;" data-i18n="detail.overview">Overview</h2>
+            <p id="detailSummary" class="lead" style="font-size:1.15rem; color:var(--color-primary); font-weight:500;"></p>
+            <p id="detailDescription" style="font-size:1.05rem; line-height:1.7;"></p>
+            <div id="detailBuiltWrap" class="small muted" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--color-border-subtle); display:none;">
+              <strong data-i18n="detail.historicalPeriod">Historical Period:</strong> <span id="detailBuilt"></span>
+            </div>
+          </div>
+
+          <!-- Key Attractions & Things to Do -->
+          <div class="card card-pad">
+            <h3 style="margin-bottom:18px;" data-i18n="detail.attractions">Key Attractions &amp; Highlights</h3>
+            <div id="detailAttractionsGrid" class="grid-2" style="gap:14px; margin-bottom:24px;">
+              <!-- Attractions cards -->
+            </div>
+
+            <h3 style="margin-bottom:14px;" data-i18n="detail.activities">Recommended Activities</h3>
+            <ul id="detailActivitiesList" style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+              <!-- Activities list -->
+            </ul>
+          </div>
+
+          <!-- How to Reach & Route Guidance -->
+          <div class="card card-pad">
+            <h3 style="margin-bottom:14px;" data-i18n="detail.howToReach">How to Reach &amp; Transportation</h3>
+            <p id="detailHowToReach" style="line-height:1.7;"></p>
+            <div class="card card-pad" style="background:var(--color-surface-alt); border-left:4px solid var(--color-accent); margin-top:16px;">
+              <h4 style="margin-bottom:6px; color:var(--color-primary);" data-i18n="detail.travelTips">Travel Advisory &amp; Tips</h4>
+              <p id="detailTravelTips" class="small" style="margin-bottom:0;"></p>
+            </div>
+          </div>
+
+          <!-- Interactive Leaflet Mini Map -->
+          <div class="card card-pad">
+            <h3 style="margin-bottom:14px;" data-i18n="detail.geoLocation">Geographic Location</h3>
+            <div id="detailMiniMap" style="height:320px; border-radius:var(--radius-md); border:1px solid var(--color-border); z-index:1;"></div>
+            <div class="small muted" style="margin-top:8px;">
+              <span data-i18n="detail.coordsLabel">Reliable Coordinates:</span> <span id="detailCoords" class="mono"></span>
+            </div>
+          </div>
+
+          <!-- Nearby Stays Section -->
+          <div class="card card-pad">
+            <div class="row between" style="margin-bottom:16px;">
+              <h3 data-i18n="detail.nearbyStays">Nearby Stays &amp; Eco-Lodges</h3>
+              <a href="hotels.html" class="small" style="font-weight:600;"><span data-i18n="detail.viewAllStays">View all stays</span> &rarr;</a>
+            </div>
+            <div id="detailStaysRow" class="grid-cards cols-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Certified Local Guides -->
+          <div class="card card-pad">
+            <div class="row between" style="margin-bottom:16px;">
+              <h3 data-i18n="detail.localGuides">Local Verified Guides</h3>
+              <a href="guides.html" class="small" style="font-weight:600;"><span data-i18n="detail.viewAllGuides">View all guides</span> &rarr;</a>
+            </div>
+            <div id="detailGuidesRow" class="grid-cards cols-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Traveler Reviews Section -->
+          <div class="card card-pad">
+            <div class="row between" style="margin-bottom:20px;">
+              <div>
+                <h3 data-i18n="detail.reviewsTitle">Traveler Reviews</h3>
+                <div class="small muted" data-i18n="detail.reviewsSub">Authentic experiences from verified travelers</div>
+              </div>
+              <button id="openReviewModalBtn" class="btn btn-outline btn-sm" data-i18n="detail.writeReview">Write A Review</button>
+            </div>
+            <div id="detailReviewsList" class="stack">
+              <!-- Reviews populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Sticky Column -->
+        <div>
+          <div class="card card-pad detail-sidebar-card stack">
+            <h3 style="margin-bottom:14px;" data-i18n="detail.quickFacts">Quick Facts</h3>
+            <ul class="fact-list">
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="detail.sector">Sector</span>
+                <span id="factSector" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="common.district">District</span>
+                <span id="factDistrict" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="common.division">Division</span>
+                <span id="factDivision" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="detail.bestSeason">Best Season</span>
+                <span id="factBestTime" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="detail.entryFee">Entry Fee</span>
+                <span id="factEntryFee" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="detail.visitingHours">Visiting Hours</span>
+                <span id="factHours" class="fact-value"></span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-label" data-i18n="detail.estBudget">Est. Budget</span>
+                <span id="factBudget" class="fact-value"></span>
+              </li>
+            </ul>
+
+            <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+              <a id="addToPlannerBtn" href="planner.html" class="btn btn-primary btn-block" data-i18n="detail.addToPlanner">Add to Tour Planner</a>
+              <a href="calculator.html" class="btn btn-outline btn-block" data-i18n="detail.estimateCost">Estimate Trip Cost</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Review Modal -->
+  <div id="reviewModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="color:var(--color-primary); font-family:var(--font-serif);">Submit Traveler Review</h3>
+        <button id="closeReviewModalBtn" class="icon-btn">&times;</button>
+      </div>
+      <form id="reviewForm" class="modal-body stack">
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Your Name</label>
+          <input type="text" id="reviewAuthor" class="input-text btn-block" required>
+        </div>
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Rating (1 to 5 Stars)</label>
+          <select id="reviewRating" class="input-select btn-block">
+            <option value="5">⭐⭐⭐⭐⭐ 5 - Exceptional Experience</option>
+            <option value="4">⭐⭐⭐⭐ 4 - Great Trip</option>
+            <option value="3">⭐⭐⭐ 3 - Average</option>
+            <option value="2">⭐⭐ 2 - Needs Improvement</option>
+            <option value="1">⭐ 1 - Poor</option>
+          </select>
+        </div>
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Your Review &amp; Practical Advice</label>
+          <textarea id="reviewComment" class="input-text btn-block" rows="4" placeholder="Share your experience, tips on footwear, local food, or best photo spots..." required></textarea>
+        </div>
+        <div class="modal-footer" style="padding:0; border:none; margin-top:12px;">
+          <button type="button" id="cancelReviewBtn" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Publish Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <!-- Leaflet JS for mini map -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { getDestinationById } from './js/data/destinations.js';
+    import { getHotelsForPlace } from './js/data/hotels.js';
+    import { getGuidesForPlace } from './js/data/guides.js';
+    import { getFavorites, toggleFavorite, getReviews, addReview } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, localizeDivision, localizeSector, t } from './js/services/i18n.js';
+    import { renderDestinationMedia, renderNeutralAvatar } from './js/utils/media.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('sites.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => applyDomTranslations(getLanguage()));
+
+      const user = getCurrentUser();
+      const favs = getFavorites(user?.email);
+
+      // Extract Destination ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const destId = urlParams.get('id') || 'sajek-valley';
+      const dest = getDestinationById(destId);
+
+      if (!dest) {
+        document.getElementById('destNotFound').style.display = 'block';
+        document.getElementById('destContent').style.display = 'none';
+        return;
+      }
+
+      // Populate Breadcrumbs
+      document.getElementById('crumbSector').innerHTML = `<a href="category.html?sector=${dest.sector}">${dest.sectorTitle}</a>`;
+      document.getElementById('crumbName').textContent = dest.name;
+
+      // Populate Hero & Gallery
+      const lang = getLanguage();
+      const heroMedia = document.getElementById('detailHeroMedia');
+      heroMedia.innerHTML = renderDestinationMedia(dest, getLocalizedName(dest, lang), lang, { lazy: false });
+      const galleryEl = document.getElementById('detailGalleryThumbs');
+      const realImgs = (dest.images || []).filter(img => img && img.src);
+      if (realImgs.length > 1) {
+        galleryEl.style.display = 'flex';
+        galleryEl.innerHTML = realImgs.map((img, i) => `
+          <button type="button" class="detail-gallery-thumb ${i === 0 ? 'active' : ''}" data-gallery-idx="${i}">
+            <img src="${img.src}" alt="${lang === 'bn' ? (img.altBn || img.alt) : img.alt}" loading="lazy" width="120" height="76" style="width:100%; height:100%; object-fit:cover;">
+          </button>
+        `).join('');
+        galleryEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-gallery-idx]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-gallery-idx'));
+          const chosen = realImgs[idx];
+          if (chosen) {
+            heroMedia.innerHTML = `<img src="${chosen.src}" alt="${lang === 'bn' ? (chosen.altBn || chosen.alt) : chosen.alt}" style="width:100%; height:100%; object-fit:cover;">`;
+            galleryEl.querySelectorAll('.detail-gallery-thumb').forEach((b, j) => b.classList.toggle('active', j === idx));
+          }
+        });
+      }
+      document.getElementById('detailTitle').textContent = dest.name;
+      document.getElementById('detailBnTitle').textContent = dest.nameBn || '';
+      document.getElementById('detailLocation').textContent = `${dest.district}, ${dest.division} Division`;
+
+      const sectorTag = dest.sector === 'sea-coastal' ? 'sea' : dest.sector === 'hill-nature' ? 'hill' : 'heritage';
+      const sectorBadge = document.getElementById('detailSectorBadge');
+      sectorBadge.className = `badge badge-${sectorTag}`;
+      sectorBadge.textContent = dest.sectorTitle;
+
+      document.getElementById('detailSubcatBadge').textContent = dest.subcategory;
+      document.getElementById('detailVerifiedBadge').style.display = dest.verified ? 'inline-flex' : 'none';
+
+      // Favorite Button State
+      const favBtn = document.getElementById('detailFavBtn');
+      const isFav = favs.includes(dest.id);
+      favBtn.classList.toggle('active', isFav);
+      favBtn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+
+      favBtn.addEventListener('click', () => {
+        const res = toggleFavorite(user?.email, dest.id);
+        favBtn.classList.toggle('active', res.isFavorite);
+        favBtn.querySelector('svg').setAttribute('fill', res.isFavorite ? 'currentColor' : 'none');
+      });
+
+      // Populate Overview & Description
+      document.getElementById('detailSummary').textContent = dest.summary;
+      document.getElementById('detailDescription').textContent = dest.description;
+
+      if (dest.built) {
+        document.getElementById('detailBuiltWrap').style.display = 'block';
+        document.getElementById('detailBuilt').textContent = `${dest.built} (${dest.period || 'Historic'})`;
+      }
+
+      // Populate Key Attractions
+      const attractionsGrid = document.getElementById('detailAttractionsGrid');
+      attractionsGrid.innerHTML = dest.attractions.map(att => `
+        <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+          <strong style="color:var(--color-primary); font-size:1.05rem;">📍 ${att}</strong>
+        </div>
+      `).join('');
+
+      // Populate Activities
+      const activitiesList = document.getElementById('detailActivitiesList');
+      activitiesList.innerHTML = dest.activities.map(act => `
+        <li style="display:flex; align-items:center; gap:10px; font-size:0.98rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          ${act}
+        </li>
+      `).join('');
+
+      // Populate How to Reach & Tips
+      document.getElementById('detailHowToReach').textContent = dest.howToReach;
+      document.getElementById('detailTravelTips').textContent = dest.travelTips;
+
+      // Populate Sidebar Quick Facts
+      document.getElementById('factSector').textContent = dest.sectorTitle;
+      document.getElementById('factDistrict').textContent = dest.district;
+      document.getElementById('factDivision').textContent = dest.division;
+      document.getElementById('factBestTime').textContent = dest.bestTime.split('(')[0];
+      document.getElementById('factEntryFee').textContent = dest.entryFee || 'Free public access';
+      document.getElementById('factHours').textContent = dest.hours || 'Open daily';
+      document.getElementById('factBudget').textContent = dest.estimatedBudget;
+      document.getElementById('addToPlannerBtn').href = `planner.html?add=${dest.id}`;
+
+      // Populate Mini Map with Leaflet
+      document.getElementById('detailCoords').textContent = `${dest.lat.toFixed(4)}° N, ${dest.lng.toFixed(4)}° E`;
+      if (window.L) {
+        const map = L.map('detailMiniMap').setView([dest.lat, dest.lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([dest.lat, dest.lng])
+          .addTo(map)
+          .bindPopup(`<strong>${dest.name}</strong><br>${dest.district}`)
+          .openPopup();
+      }
+
+      // Populate Nearby Stays
+      const stays = getHotelsForPlace(dest.id);
+      const staysRow = document.getElementById('detailStaysRow');
+      if (stays.length) {
+        staysRow.innerHTML = stays.map(h => `
+          <div class="card" style="overflow:hidden;">
+            <div style="height:140px; position:relative;">
+              <img src="${h.images[0].src}" alt="${h.name}" style="width:100%; height:100%; object-fit:cover;">
+              <span class="hotel-price-badge">${h.priceHint.split('/')[0]}</span>
+            </div>
+            <div class="card-pad" style="padding:14px;">
+              <h4 style="margin-bottom:4px;">${h.name}</h4>
+              <div class="small muted" style="margin-bottom:8px;">${h.type} • ${h.area}</div>
+              <a href="hotels.html?hotel=${h.id}" class="btn btn-outline btn-sm btn-block">Reserve Stay</a>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        staysRow.innerHTML = `<div class="small muted" style="grid-column:1/-1;">Local guesthouses and lodges available in the district center. <a href="hotels.html">Browse Stays</a></div>`;
+      }
+
+      // Populate Local Guides
+      const guides = getGuidesForPlace(dest.id);
+      const guidesRow = document.getElementById('detailGuidesRow');
+      if (guides.length) {
+        guidesRow.innerHTML = guides.map(g => `
+          <div class="card card-pad" style="padding:16px;">
+            <div class="row" style="gap:10px; margin-bottom:8px;">
+              ${renderNeutralAvatar(g.name, 'guide-avatar', 50)}
+              <div>
+                <strong style="color:var(--color-primary);">${g.name}</strong>
+                <div class="small muted">${g.title}</div>
+              </div>
+            </div>
+            <div class="small muted" style="margin-bottom:10px;">Languages: ${g.languages.join(', ')}</div>
+            <div class="row between">
+              <span style="font-weight:700; color:var(--color-primary);">৳${g.feePerDay.toLocaleString()}/day</span>
+              <a href="guides.html?guide=${g.id}" class="btn btn-primary btn-sm">Book Guide</a>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        guidesRow.innerHTML = `<div class="small muted" style="grid-column:1/-1;">Local registered guides can be requested from our guide directory. <a href="guides.html">View Guides</a></div>`;
+      }
+
+      // Reviews rendering
+      const renderReviews = () => {
+        const reviews = getReviews(dest.id);
+        const list = document.getElementById('detailReviewsList');
+        if (reviews.length === 0) {
+          list.innerHTML = `<div class="small muted">No traveler reviews submitted yet for this destination. Be the first to share your experience!</div>`;
+          return;
+        }
+        list.innerHTML = reviews.map(r => `
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <div class="row between" style="margin-bottom:6px;">
+              <strong>${r.author}</strong>
+              <span class="badge badge-gold">⭐ ${r.rating} / 5</span>
+            </div>
+            <div class="small muted" style="margin-bottom:8px;">Reviewed on ${r.date}</div>
+            <p class="small" style="margin-bottom:0;">${r.comment}</p>
+          </div>
+        `).join('');
+      };
+      renderReviews();
+
+      // Review Modal & Form
+      const reviewModal = document.getElementById('reviewModal');
+      const openReviewBtn = document.getElementById('openReviewModalBtn');
+      const closeReviewBtn = document.getElementById('closeReviewModalBtn');
+      const cancelReviewBtn = document.getElementById('cancelReviewBtn');
+      const reviewForm = document.getElementById('reviewForm');
+
+      if (user?.name) document.getElementById('reviewAuthor').value = user.name;
+
+      openReviewBtn.addEventListener('click', () => reviewModal.classList.add('open'));
+      const closeReview = () => reviewModal.classList.remove('open');
+      closeReviewBtn.addEventListener('click', closeReview);
+      cancelReviewBtn.addEventListener('click', closeReview);
+
+      reviewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('reviewAuthor').value.trim();
+        const rating = Number(document.getElementById('reviewRating').value);
+        const comment = document.getElementById('reviewComment').value.trim();
+
+        addReview({
+          targetId: dest.id,
+          author,
+          rating,
+          date: new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }),
+          comment
+        });
+
+        closeReview();
+        document.getElementById('reviewComment').value = '';
+        renderReviews();
+      });
+    });
+  </script>
+</body>
+</html>

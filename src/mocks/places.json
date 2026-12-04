@@ -1,0 +1,671 @@
+{
+  "_comment": "TEMPORARY MOCK DATA — replace with GET /api/places. Coordinates are approximate. Fees and hours are intentionally null (shown as 'Check local guidance'). Images are placeholders (src: null).",
+  "success": true,
+  "data": [
+    {
+      "id": "ahsan-manzil",
+      "name": "Ahsan Manzil",
+      "nameBn": "আহসান মঞ্জিল",
+      "category": "forts-palaces",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "colonial",
+      "built": "1872 (rebuilt after 1888)",
+      "verified": true,
+      "lat": 23.7086,
+      "lng": 90.406,
+      "summary": "The pink riverside palace of the Nawabs of Dhaka on the bank of the Buriganga, now a museum.",
+      "history": "Ahsan Manzil was the official residence of the Nawab family of Dhaka. The present building was completed in 1872 and later restored after a tornado in 1888. It became a centre of political and social life in Dhaka during the late 19th and early 20th centuries. Today it is maintained as a museum showing the palace rooms and family history.",
+      "address": "Kumartoli, Old Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February (dry, cooler months)",
+      "images": [
+        {
+          "src": null,
+          "alt": "Ahsan Manzil palace facade from the river side",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Central dome of Ahsan Manzil",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Grand staircase leading to the palace",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Buriganga riverfront near the palace",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/ahsan-manzil.jpg?v=2"
+    },
+    {
+      "id": "lalbagh-fort",
+      "name": "Lalbagh Fort",
+      "nameBn": "লালবাগ কেল্লা",
+      "category": "forts-palaces",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "mughal",
+      "built": "Begun 1678, left unfinished",
+      "verified": true,
+      "lat": 23.719,
+      "lng": 90.3882,
+      "summary": "An unfinished 17th-century Mughal fort complex with a mosque, audience hall and the tomb of Pari Bibi.",
+      "history": "Construction of Lalbagh Fort was started by Prince Muhammad Azam, son of Emperor Aurangzeb, and continued by Shaista Khan. Work stopped after the death of Shaista Khan's daughter, Pari Bibi, whose tomb stands at the centre of the complex. The site includes a three-domed mosque and the Diwan-i-Aam with a hammam.",
+      "address": "Lalbagh, Old Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February; early morning is quieter",
+      "images": [
+        {
+          "src": null,
+          "alt": "Tomb of Pari Bibi inside Lalbagh Fort",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Lalbagh Fort southern gateway",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Three-domed Lalbagh Fort mosque",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/lalbagh-pari-bibi.png?v=2"
+    },
+    {
+      "id": "star-mosque",
+      "name": "Star Mosque (Tara Masjid)",
+      "nameBn": "তারা মসজিদ",
+      "category": "mosques",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "mughal",
+      "built": "Early 18th century, decorated in the 20th century",
+      "verified": true,
+      "lat": 23.7154,
+      "lng": 90.4013,
+      "summary": "A small Old Dhaka mosque covered in star-patterned mosaic of Chinese and Japanese porcelain tiles.",
+      "history": "The Star Mosque was originally built in the Mughal style in the early 18th century. In the early 20th century it was redecorated with a mosaic of broken porcelain known as chini tikri, with star motifs that gave the mosque its name.",
+      "address": "Armanitola, Old Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Outside prayer times; dress modestly",
+      "images": [
+        {
+          "src": null,
+          "alt": "Star Mosque domes decorated with star mosaics",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Close-up of porcelain tile work",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "sixty-dome-mosque",
+      "name": "Sixty Dome Mosque",
+      "nameBn": "ষাট গম্বুজ মসজিদ",
+      "category": "mosques",
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "period": "sultanate",
+      "built": "15th century",
+      "verified": true,
+      "lat": 22.6744,
+      "lng": 89.7418,
+      "summary": "The largest mosque of the Mosque City of Bagerhat, a UNESCO World Heritage Site.",
+      "history": "Built in the 15th century under Khan Jahan Ali, the Sixty Dome Mosque (Shait Gumbad) is part of the historic Mosque City of Bagerhat. Despite its name, the roof has more than sixty domes. The city was inscribed on the UNESCO World Heritage List in 1985.",
+      "address": "Bagerhat Sadar",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Brick facade of the Sixty Dome Mosque",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Rows of columns inside the prayer hall",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Pond in front of the mosque",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/sixty-dome-mosque.png?v=2"
+    },
+    {
+      "id": "paharpur",
+      "name": "Somapura Mahavihara (Paharpur)",
+      "nameBn": "সোমপুর মহাবিহার",
+      "category": "archaeological",
+      "division": "Rajshahi",
+      "district": "Naogaon",
+      "period": "ancient",
+      "built": "Late 8th century",
+      "verified": true,
+      "lat": 25.0311,
+      "lng": 88.977,
+      "summary": "Ruins of one of the largest Buddhist monasteries south of the Himalayas, a UNESCO World Heritage Site.",
+      "history": "Somapura Mahavihara was built under the Pala king Dharmapala in the late 8th century. It was a major centre of Buddhist learning for several centuries. The cruciform central shrine is surrounded by monastic cells. The site was inscribed on the UNESCO World Heritage List in 1985.",
+      "address": "Paharpur, Badalgachhi, Naogaon",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Central stupa mound of Paharpur monastery",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Terracotta plaques on the monastery walls",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Monastic cells around the courtyard",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/paharpur.jpg?v=2"
+    },
+    {
+      "id": "mahasthangarh",
+      "name": "Mahasthangarh",
+      "nameBn": "মহাস্থানগড়",
+      "category": "archaeological",
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "period": "ancient",
+      "built": "From around the 3rd century BCE",
+      "verified": true,
+      "lat": 24.9617,
+      "lng": 89.3433,
+      "summary": "Among the earliest known urban archaeological sites in Bangladesh, identified with ancient Pundranagara.",
+      "history": "Mahasthangarh is a fortified city site on the bank of the Karatoya river. It is identified with Pundranagara, an ancient capital. Excavations have revealed layers of settlement spanning many centuries, and an on-site museum displays finds from the area.",
+      "address": "Shibganj, Bogura",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Ramparts of the ancient citadel",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Excavated brick foundations",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/mahasthangarh.jpg?v=2"
+    },
+    {
+      "id": "kantajew-temple",
+      "name": "Kantajew Temple",
+      "nameBn": "কান্তজীউ মন্দির",
+      "category": "temples",
+      "division": "Rangpur",
+      "district": "Dinajpur",
+      "period": "mughal",
+      "built": "Completed 1752",
+      "verified": true,
+      "lat": 25.7905,
+      "lng": 88.6703,
+      "summary": "A late-Mughal-era Hindu temple known for terracotta panels covering nearly every surface.",
+      "history": "Kantajew Temple was begun by Maharaja Pran Nath and completed by his son Ramnath in 1752. Its walls are covered with terracotta panels depicting scenes from the Mahabharata, the Ramayana and everyday life. The original nine spires were lost in an earthquake in 1897.",
+      "address": "Kantanagar, Kaharol, Dinajpur",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": "/images/destinations/kantajew-temple.jpg?v=2",
+          "alt": "Kantajew Temple terracotta exterior in Dinajpur",
+          "altBn": "দিনাজপুরের কান্তজীউ মন্দির",
+          "credit": "Local project asset"
+        }
+      ]
+    },
+    {
+      "id": "panam-city",
+      "name": "Panam City",
+      "nameBn": "পানাম নগর",
+      "category": "colonial",
+      "division": "Dhaka",
+      "district": "Narayanganj",
+      "period": "colonial",
+      "built": "Mostly late 19th to early 20th century",
+      "verified": true,
+      "lat": 23.6467,
+      "lng": 90.6,
+      "summary": "A single street of weathered merchant houses in historic Sonargaon.",
+      "history": "Panam Nagar in Sonargaon was home to wealthy Hindu merchants during the colonial period. Its two rows of brick houses mix European and local architectural styles. Many buildings are fragile, so visitors are asked to stay on the street and not climb structures.",
+      "address": "Sonargaon, Narayanganj",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February; weekdays are calmer",
+      "images": [
+        {
+          "src": null,
+          "alt": "Row of old merchant houses in Panam City",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Arched windows of a Panam house",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/panam-city.jpg?v=2"
+    },
+    {
+      "id": "puthia-temples",
+      "name": "Puthia Temple Complex",
+      "nameBn": "পুঠিয়া মন্দির কমপ্লেক্স",
+      "category": "temples",
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "period": "colonial",
+      "built": "18th to 19th century",
+      "verified": true,
+      "lat": 24.3631,
+      "lng": 88.8431,
+      "summary": "A cluster of Hindu temples and the Puthia Rajbari palace around ponds and lawns.",
+      "history": "Puthia was the seat of the Puthia Raj family. The complex includes the Shiva Temple, Govinda Temple and several smaller temples, along with the Rajbari palace. The temples show a range of Bengali temple styles, including terracotta ornamentation.",
+      "address": "Puthia, Rajshahi",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Shiva Temple at Puthia beside a pond",
+          "credit": "Placeholder — add licensed photo"
+        },
+        {
+          "src": null,
+          "alt": "Puthia Rajbari palace front",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/puthia-rajbari.png?v=2"
+    },
+    {
+      "id": "shalban-vihara",
+      "name": "Shalban Vihara, Mainamati",
+      "nameBn": "শালবন বিহার",
+      "category": "archaeological",
+      "division": "Chattogram",
+      "district": "Cumilla",
+      "period": "ancient",
+      "built": "Around the 7th to 8th century",
+      "verified": true,
+      "lat": 23.4238,
+      "lng": 91.1366,
+      "summary": "Remains of a square Buddhist monastery in the Mainamati–Lalmai hills.",
+      "history": "Shalban Vihara is one of several Buddhist sites in the Mainamati area. Excavations uncovered a monastery with cells arranged around a central temple, along with coins, seals and terracotta plaques now shown in the nearby Mainamati Museum.",
+      "address": "Kotbari, Cumilla",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Brick ruins of Shalban Vihara",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/shalban-vihara.jpg?v=2"
+    },
+    {
+      "id": "tajhat-palace",
+      "name": "Tajhat Palace",
+      "nameBn": "তাজহাট জমিদার বাড়ি",
+      "category": "forts-palaces",
+      "division": "Rangpur",
+      "district": "Rangpur",
+      "period": "colonial",
+      "built": "Early 20th century",
+      "verified": true,
+      "lat": 25.7262,
+      "lng": 89.2604,
+      "summary": "A white zamindar palace with a wide marble staircase, now housing a museum.",
+      "history": "Tajhat Palace was built in the early 20th century by Maharaja Kumar Gopal Lal Roy. It later served for a time as a High Court bench and now houses the Rangpur Museum.",
+      "address": "Tajhat, Rangpur",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Front of Tajhat Palace with central staircase",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/tajhat-palace.png?v=2"
+    },
+    {
+      "id": "khan-jahan-mausoleum",
+      "name": "Mausoleum of Khan Jahan Ali",
+      "nameBn": "খান জাহান আলীর মাজার",
+      "category": "shrines",
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "period": "sultanate",
+      "built": "15th century",
+      "verified": true,
+      "lat": 22.663,
+      "lng": 89.765,
+      "summary": "The domed tomb of the founder of the Mosque City of Bagerhat, beside a large pond.",
+      "history": "Khan Jahan Ali founded the settlement of Khalifatabad, now Bagerhat, in the 15th century. His single-domed mausoleum is an important pilgrimage site and part of the UNESCO-listed Mosque City of Bagerhat.",
+      "address": "Bagerhat Sadar",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February; respect pilgrims",
+      "images": [
+        {
+          "src": null,
+          "alt": "Domed mausoleum of Khan Jahan Ali",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "choto-sona-mosque",
+      "name": "Choto Sona Mosque",
+      "nameBn": "ছোট সোনা মসজিদ",
+      "category": "mosques",
+      "division": "Rajshahi",
+      "district": "Chapai Nawabganj",
+      "period": "sultanate",
+      "built": "Early 16th century",
+      "verified": true,
+      "lat": 24.834,
+      "lng": 88.1393,
+      "summary": "A stone-faced Sultanate mosque in historic Gaur, once known for its gilded domes.",
+      "history": "Choto Sona Mosque ('Small Golden Mosque') was built during the reign of Sultan Alauddin Husain Shah. Its stone carving is among the finest of the Sultanate period in Bengal. The name refers to the gilding that once covered its domes.",
+      "address": "Shibganj, Chapai Nawabganj",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Stone facade of Choto Sona Mosque",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/choto-sona-mosque.jpg?v=2"
+    },
+    {
+      "id": "bara-katra",
+      "name": "Bara Katra",
+      "nameBn": "বড় কাটরা",
+      "category": "forts-palaces",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "mughal",
+      "built": "1644",
+      "verified": false,
+      "lat": 23.714,
+      "lng": 90.397,
+      "summary": "Remains of a 17th-century Mughal caravanserai near the Buriganga, partly occupied today.",
+      "history": "Bara Katra was built in 1644 under Shah Shuja. It was designed as a lodging for travellers and merchants. Much of the structure has been altered or lost, and parts are in private use, so visiting access may be limited.",
+      "address": "Chawkbazar, Old Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Check local guidance",
+      "images": [
+        {
+          "src": null,
+          "alt": "Surviving gateway of Bara Katra",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "natore-rajbari",
+      "name": "Natore Rajbari",
+      "nameBn": "নাটোর রাজবাড়ী",
+      "category": "forts-palaces",
+      "division": "Rajshahi",
+      "district": "Natore",
+      "period": "mughal",
+      "built": "18th century",
+      "verified": false,
+      "lat": 24.419,
+      "lng": 88.988,
+      "summary": "Former estate of the Natore Raj, with palace buildings set among ponds and gardens.",
+      "history": "The Natore Rajbari was the seat of the Natore Raj family, associated with Rani Bhabani. The estate includes several palace buildings and temples spread across a large compound.",
+      "address": "Natore Sadar",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Palace building of Natore Rajbari",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "shah-jalal-shrine",
+      "name": "Shrine of Hazrat Shah Jalal",
+      "nameBn": "হযরত শাহজালাল (রহ.) এর মাজার",
+      "category": "shrines",
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "period": "sultanate",
+      "built": "14th century origins",
+      "verified": true,
+      "lat": 24.9,
+      "lng": 91.868,
+      "summary": "The shrine of the Sufi saint Shah Jalal, one of the most visited pilgrimage sites in the country.",
+      "history": "Shah Jalal is associated with the spread of Islam in the Sylhet region in the 14th century. His shrine complex includes a mosque and ponds and attracts visitors from across Bangladesh.",
+      "address": "Dargah Gate, Sylhet",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Year-round; dress modestly",
+      "images": [
+        {
+          "src": null,
+          "alt": "Entrance of the Shah Jalal shrine complex",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ],
+      "image": "/images/destinations/shah-jalal-shrine.png?v=2"
+    },
+    {
+      "id": "armenian-church",
+      "name": "Armenian Church of the Holy Resurrection",
+      "nameBn": "আর্মেনিয়ান গির্জা",
+      "category": "colonial",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "colonial",
+      "built": "1781",
+      "verified": false,
+      "lat": 23.713,
+      "lng": 90.404,
+      "summary": "An 18th-century church and graveyard recalling Dhaka's Armenian merchant community.",
+      "history": "The church was built in 1781 in Armanitola, an area named after the Armenian community that traded in Dhaka. The graveyard around the church holds many historic tombstones.",
+      "address": "Armanitola, Old Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Check local guidance",
+      "images": [
+        {
+          "src": null,
+          "alt": "Armenian Church bell tower",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "curzon-hall",
+      "name": "Curzon Hall",
+      "nameBn": "কার্জন হল",
+      "category": "colonial",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "colonial",
+      "built": "1904–1908",
+      "verified": true,
+      "lat": 23.727,
+      "lng": 90.401,
+      "summary": "A red-brick building blending European and Mughal styles, part of the University of Dhaka.",
+      "history": "Curzon Hall was named after Lord Curzon, who laid its foundation stone in 1904. It was intended as a town hall and later became part of the University of Dhaka, where it houses the Faculty of Science. It is an active campus, so visitors should be respectful.",
+      "address": "University of Dhaka, Shahbagh",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Weekends or late afternoon",
+      "images": [
+        {
+          "src": null,
+          "alt": "Red-brick facade of Curzon Hall",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "wari-bateshwar",
+      "name": "Wari-Bateshwar",
+      "nameBn": "উয়ারী-বটেশ্বর",
+      "category": "archaeological",
+      "division": "Dhaka",
+      "district": "Narsingdi",
+      "period": "ancient",
+      "built": "Early historic period",
+      "verified": false,
+      "lat": 24.09,
+      "lng": 90.82,
+      "summary": "An early historic settlement site with finds such as punch-marked coins and beads.",
+      "history": "Wari-Bateshwar is an archaeological site in Narsingdi where excavations have revealed an early fortified settlement. Finds include punch-marked coins, beads and pottery. Facilities on site may be limited.",
+      "address": "Belabo, Narsingdi",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Check local guidance",
+      "images": [
+        {
+          "src": null,
+          "alt": "Excavation trench at Wari-Bateshwar",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "baliati-zamindar-bari",
+      "name": "Baliati Zamindar Bari",
+      "nameBn": "বালিয়াটি জমিদার বাড়ি",
+      "category": "forts-palaces",
+      "division": "Dhaka",
+      "district": "Manikganj",
+      "period": "colonial",
+      "built": "19th century",
+      "verified": false,
+      "lat": 23.918,
+      "lng": 90.075,
+      "summary": "A group of grand colonial-era zamindar houses with columned facades.",
+      "history": "Baliati Zamindar Bari is a complex of several palace buildings built by a family of zamindars in the 19th century. The front buildings feature tall Corinthian columns and decorative ironwork.",
+      "address": "Saturia, Manikganj",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": null,
+          "alt": "Columned front of Baliati palace",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "dhakeshwari-temple",
+      "name": "Dhakeshwari Temple",
+      "nameBn": "ঢাকেশ্বরী মন্দির",
+      "category": "temples",
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "period": "sultanate",
+      "built": "Origins traditionally dated to the 12th century",
+      "verified": true,
+      "lat": 23.7231,
+      "lng": 90.3897,
+      "summary": "A major Hindu temple in Dhaka, closely associated with the city's name.",
+      "history": "Dhakeshwari Temple is an important place of worship for the Hindu community in Bangladesh. Its origins are traditionally dated to the 12th century, although the present structures have been rebuilt over time. Visitors should follow temple etiquette.",
+      "address": "Lalbagh, Dhaka",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "Outside major festival crowds unless attending",
+      "images": [
+        {
+          "src": null,
+          "alt": "Dhakeshwari Temple courtyard and shrines",
+          "credit": "Placeholder — add licensed photo"
+        }
+      ]
+    },
+    {
+      "id": "sonargaon-folk-museum",
+      "name": "Sonargaon Folk Art Museum (Bara Sardar Bari)",
+      "nameBn": "সোনারগাঁও লোকশিল্প জাদুঘর",
+      "category": "colonial",
+      "division": "Dhaka",
+      "district": "Narayanganj",
+      "period": "colonial",
+      "built": "Restored colonial-era mansion",
+      "verified": true,
+      "lat": 23.643,
+      "lng": 90.606,
+      "summary": "A restored mansion and folk art museum in Sonargaon, close to Panam City.",
+      "history": "The Bangladesh Folk Arts and Crafts Foundation in Sonargaon includes Bara Sardar Bari, a restored colonial-era mansion, and galleries showing traditional crafts. It is often visited together with Panam City.",
+      "address": "Sonargaon, Narayanganj",
+      "entryFee": null,
+      "hours": null,
+      "bestTime": "November to February",
+      "images": [
+        {
+          "src": "/images/crafts/handicrafts-collage.jpg?v=2",
+          "alt": "Traditional Bangladeshi folk crafts collage",
+          "altBn": "বাংলাদেশের ঐতিহ্যবাহী লোকশিল্প",
+          "credit": "Local project asset"
+        },
+        {
+          "src": "/images/crafts/kantha-embroidery.jpg?v=2",
+          "alt": "Nakshi kantha traditional embroidery",
+          "altBn": "ঐতিহ্যবাহী নকশিকাঁথা শিল্প",
+          "credit": "Local project asset"
+        },
+        {
+          "src": "/images/crafts/handloom-weaving.jpg?v=2",
+          "alt": "Traditional handloom weaving in Bangladesh",
+          "altBn": "ঐতিহ্যবাহী তাঁত বুনন",
+          "credit": "Local project asset"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "source": "mock"
+  }
+}

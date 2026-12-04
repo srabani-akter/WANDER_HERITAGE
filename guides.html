@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Guides Directory — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="guides.eyebrow">Local Knowledge &amp; Guidance</span>
+        <h1 data-i18n="guides.title">Certified Local Heritage &amp; Nature Guides</h1>
+        <p class="lead" style="max-width:740px;" data-i18n="guides.lead">
+          Connect with registered local guides across Bangladesh. From indigenous guides in the Chittagong Hill Tracts to archaeological researchers in Old Dhaka and Paharpur.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input type="text" id="guideSearchInput" class="input-text" data-i18n-placeholder="guides.searchPlaceholder" placeholder="Search guide by name or specialty..." style="min-width:240px;">
+
+          <select id="guideSectorSelect" class="input-select">
+            <option value="" data-i18n="common.allSectors">All Tourism Sectors</option>
+            <option value="sea-coastal">🌊 Sea &amp; Coastal</option>
+            <option value="hill-nature">⛰️ Hill Tracts &amp; Nature</option>
+            <option value="historical-heritage">🏛️ Historical &amp; Heritage</option>
+          </select>
+
+          <select id="guideDivisionSelect" class="input-select">
+            <option value="" data-i18n="common.allDivisions">All Divisions</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Sylhet">Sylhet</option>
+          </select>
+
+          <select id="guideLangSelect" class="input-select">
+            <option value="" data-i18n="common.anyLanguage">Any Language</option>
+            <option value="Bangla">Bangla</option>
+            <option value="English">English</option>
+            <option value="Chakma">Chakma</option>
+            <option value="Rakhine">Rakhine</option>
+            <option value="Manipuri">Manipuri</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div id="guideCount" class="small muted" style="font-weight:600;">Loading guides...</div>
+        </div>
+      </div>
+
+      <!-- Guide Cards Grid -->
+      <div id="guidesGrid" class="grid-cards">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Book Guide Modal -->
+  <div id="guideBookingModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 style="color:var(--color-primary); font-family:var(--font-serif); margin-bottom:2px;">Book Local Guide</h3>
+          <div id="modalGuideSubtitle" class="small muted">Guide Profile</div>
+        </div>
+        <button id="closeGuideModalBtn" class="icon-btn">&times;</button>
+      </div>
+
+      <form id="guideBookingForm" class="modal-body stack">
+        <input type="hidden" id="modalGuideId">
+        <input type="hidden" id="modalGuideFee">
+
+        <div class="row" style="gap:12px; background:var(--color-surface-alt); padding:12px 16px; border-radius:var(--radius-md);">
+          <img id="modalGuideAvatar" src="" alt="Guide" style="width:52px; height:52px; border-radius:50%; object-fit:cover;">
+          <div>
+            <strong id="modalGuideName" style="color:var(--color-primary);">Guide Name</strong>
+            <div id="modalGuideRate" class="small muted">৳0 / day</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Tour Start Date</label>
+            <input type="date" id="bookStartDate" class="input-text btn-block" required>
+          </div>
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Tour End Date</label>
+            <input type="date" id="bookEndDate" class="input-text btn-block" required>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Number of Visitors</label>
+            <input type="number" id="bookVisitors" class="input-text btn-block" min="1" max="30" value="2" required>
+          </div>
+          <div>
+            <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Your Contact Phone</label>
+            <input type="tel" id="bookPhone" class="input-text btn-block" placeholder="+880 1XXX XXXXXX" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="small" style="font-weight:600; display:block; margin-bottom:4px;">Special Tour Interests / Notes</label>
+          <textarea id="bookNotes" class="input-text btn-block" rows="3" placeholder="Tell the guide about your preferred sites, pace, photography interests, or physical mobility requirements..."></textarea>
+        </div>
+
+        <!-- Live Estimate Box -->
+        <div id="guideFeeSummary" class="card card-pad" style="background:var(--color-primary-soft); border-color:var(--color-primary); padding:14px 18px;">
+          <div class="row between">
+            <span>Estimated Guide Fee:</span>
+            <strong id="modalTotalEstimate" style="color:var(--color-primary); font-size:1.2rem;">৳0</strong>
+          </div>
+          <div id="modalDurationHint" class="small muted" style="margin-top:4px;">Select start and end dates to calculate total days.</div>
+        </div>
+
+        <div class="modal-footer" style="padding:0; border:none; margin-top:8px;">
+          <button type="button" id="cancelGuideBookingBtn" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Submit Booking Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Toast/Modal -->
+  <div id="bookingConfirmModal" class="modal-backdrop">
+    <div class="modal-dialog center" style="max-width:460px; padding:32px 24px;">
+      <div style="width:60px; height:60px; border-radius:50%; background:var(--color-success-soft); color:var(--color-success); display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 style="margin-bottom:8px;">Booking Request Received</h3>
+      <p class="small muted" style="margin-bottom:14px;">
+        Your guide booking request has been securely recorded. The status is currently <strong>Pending</strong>.
+      </p>
+      <div class="card card-pad" style="background:var(--color-surface-alt); text-align:left; margin-bottom:18px; font-size:0.88rem;">
+        <div>Booking Reference: <strong id="confirmRefId" class="mono"></strong></div>
+        <div>Guide: <strong id="confirmGuideName"></strong></div>
+        <div>Total Estimate: <strong id="confirmFee"></strong></div>
+      </div>
+      <div class="row center" style="gap:10px;">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">View in My Dashboard</a>
+        <button id="closeConfirmModalBtn" class="btn btn-ghost btn-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { GUIDES, searchGuides, getGuideById } from './js/data/guides.js';
+    import { createBooking } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, t } from './js/services/i18n.js';
+    import { renderNeutralAvatar } from './js/utils/media.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('guides.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+
+      const user = getCurrentUser();
+
+      // Read URL params
+      const urlParams = new URLSearchParams(window.location.search);
+      const preselectedGuideId = urlParams.get('guide');
+
+      let filterState = {
+        query: '',
+        sector: '',
+        division: '',
+        language: ''
+      };
+
+      const renderGuides = () => {
+        const lang = getLanguage();
+        applyDomTranslations(lang);
+        const filtered = searchGuides(filterState);
+        const grid = document.getElementById('guidesGrid');
+        const count = document.getElementById('guideCount');
+
+        count.textContent = lang === 'bn'
+          ? `মোট ${GUIDES.length} জন গাইডের মধ্যে ${filtered.length} জন দেখানো হচ্ছে`
+          : `Showing ${filtered.length} of ${GUIDES.length} verified guides`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="card card-pad center" style="grid-column:1/-1; padding:48px;">
+              <h3>${t('guides.emptyTitle', lang)}</h3>
+              <p class="muted">${t('guides.emptyDesc', lang)}</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(g => `
+          <div class="card card-pad">
+            <div class="guide-card-header">
+              ${renderNeutralAvatar(getLocalizedName(g, lang), 'guide-avatar')}
+              <div>
+                <span class="badge ${g.verified ? 'badge-verified' : 'badge-gold'}">${g.verified ? `✓ ${t('common.verified', lang)}` : 'Community Guide'}</span>
+                <h3 class="guide-name" style="margin-top:4px;">${getLocalizedName(g, lang)}</h3>
+                <div class="small muted">${g.title}</div>
+              </div>
+            </div>
+
+            <div class="small muted" style="margin-bottom:8px;">
+              📍 <strong>${t('guides.serviceArea', lang)}</strong> ${g.area}
+            </div>
+
+            <p class="small" style="line-height:1.5; margin-bottom:12px;">${g.bio}</p>
+
+            <div class="small" style="margin-bottom:12px;">
+              <strong>${t('guides.languages', lang)}</strong> ${g.languages.join(', ')}
+            </div>
+
+            <div class="guide-specialties">
+              ${g.specialties.map(s => `<span class="badge" style="background:var(--color-surface-alt);">${s}</span>`).join('')}
+            </div>
+
+            <div class="row between" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--color-border-subtle);">
+              <div>
+                <strong style="color:var(--color-primary); font-size:1.25rem;">৳${g.feePerDay.toLocaleString()}</strong>
+                <span class="small muted"> ${t('common.perDay', lang)}</span>
+              </div>
+              <button class="btn btn-primary btn-sm" data-book-guide="${g.id}">${t('common.bookGuide', lang)}</button>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      window.addEventListener('wh:langchange', renderGuides);
+
+      // Filter events
+      document.getElementById('guideSearchInput').addEventListener('input', (e) => {
+        filterState.query = e.target.value;
+        renderGuides();
+      });
+
+      document.getElementById('guideSectorSelect').addEventListener('change', (e) => {
+        filterState.sector = e.target.value;
+        renderGuides();
+      });
+
+      document.getElementById('guideDivisionSelect').addEventListener('change', (e) => {
+        filterState.division = e.target.value;
+        renderGuides();
+      });
+
+      document.getElementById('guideLangSelect').addEventListener('change', (e) => {
+        filterState.language = e.target.value;
+        renderGuides();
+      });
+
+      // Modal & Booking Workflow
+      const modal = document.getElementById('guideBookingModal');
+      const confirmModal = document.getElementById('bookingConfirmModal');
+      const closeBtn = document.getElementById('closeGuideModalBtn');
+      const cancelBtn = document.getElementById('cancelGuideBookingBtn');
+      const closeConfirmBtn = document.getElementById('closeConfirmModalBtn');
+      const form = document.getElementById('guideBookingForm');
+
+      const openBookingModal = (guideId) => {
+        const guide = getGuideById(guideId);
+        if (!guide) return;
+
+        document.getElementById('modalGuideId').value = guide.id;
+        document.getElementById('modalGuideFee').value = guide.feePerDay;
+        document.getElementById('modalGuideAvatar').src = guide.avatar;
+        document.getElementById('modalGuideName').textContent = guide.name;
+        document.getElementById('modalGuideSubtitle').textContent = `${guide.title} • ${guide.area}`;
+        document.getElementById('modalGuideRate').textContent = `Standard Daily Rate: ৳${guide.feePerDay.toLocaleString()} / day`;
+
+        // Pre-fill user data if signed in
+        if (user && user.phone) document.getElementById('bookPhone').value = user.phone;
+
+        // Set default dates (tomorrow and +2 days)
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const startStr = tomorrow.toISOString().split('T')[0];
+        tomorrow.setDate(tomorrow.getDate() + 2);
+        const endStr = tomorrow.toISOString().split('T')[0];
+
+        document.getElementById('bookStartDate').min = new Date().toISOString().split('T')[0];
+        document.getElementById('bookStartDate').value = startStr;
+        document.getElementById('bookEndDate').min = startStr;
+        document.getElementById('bookEndDate').value = endStr;
+
+        calculateEstimate();
+        modal.classList.add('open');
+      };
+
+      const calculateEstimate = () => {
+        const start = document.getElementById('bookStartDate').value;
+        const end = document.getElementById('bookEndDate').value;
+        const fee = Number(document.getElementById('modalGuideFee').value) || 2000;
+
+        if (start && end && end >= start) {
+          const d1 = new Date(start);
+          const d2 = new Date(end);
+          const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
+          const total = diffDays * fee;
+          document.getElementById('modalTotalEstimate').textContent = `৳${total.toLocaleString()}`;
+          document.getElementById('modalDurationHint').textContent = `${diffDays} day(s) calculated @ ৳${fee.toLocaleString()} / day.`;
+          return total;
+        }
+        return fee;
+      };
+
+      document.getElementById('bookStartDate').addEventListener('change', (e) => {
+        document.getElementById('bookEndDate').min = e.target.value;
+        calculateEstimate();
+      });
+      document.getElementById('bookEndDate').addEventListener('change', calculateEstimate);
+
+      const closeModal = () => modal.classList.remove('open');
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      closeConfirmBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+
+      // Event delegation for "Book Guide" buttons
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-guide]');
+        if (btn) {
+          const gId = btn.getAttribute('data-book-guide');
+          openBookingModal(gId);
+        }
+      });
+
+      // Submit Form Handler
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const gId = document.getElementById('modalGuideId').value;
+        const guide = getGuideById(gId);
+        const startDate = document.getElementById('bookStartDate').value;
+        const endDate = document.getElementById('bookEndDate').value;
+        const visitors = Number(document.getElementById('bookVisitors').value);
+        const phone = document.getElementById('bookPhone').value.trim();
+        const notes = document.getElementById('bookNotes').value.trim();
+        const total = calculateEstimate();
+
+        const bookingRecord = createBooking({
+          type: 'guide',
+          targetId: guide.id,
+          targetName: `${guide.name} (${guide.title})`,
+          guideEmail: guide.email,
+          userEmail: user?.email || 'traveler@wanderheritage.bd',
+          userName: user?.name || 'Traveler',
+          userPhone: phone,
+          startDate,
+          endDate,
+          visitors,
+          totalEstimate: total,
+          specialRequests: notes
+        });
+
+        closeModal();
+
+        // Show Confirmation
+        document.getElementById('confirmRefId').textContent = bookingRecord.id;
+        document.getElementById('confirmGuideName').textContent = guide.name;
+        document.getElementById('confirmFee').textContent = `৳${total.toLocaleString()}`;
+        confirmModal.classList.add('open');
+      });
+
+      renderGuides();
+
+      // If URL had preselected guide, open it
+      if (preselectedGuideId) {
+        openBookingModal(preselectedGuideId);
+      }
+    });
+  </script>
+</body>
+</html>

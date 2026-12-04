@@ -1,0 +1,87 @@
+/* =========================================================
+   Wander & Heritage — design tokens
+   All colours live here. Change a value once, it updates everywhere.
+   ========================================================= */
+:root {
+  /* Brand */
+  --color-primary: #C4513A;        /* terracotta — buttons, active states */
+  --color-primary-hover: #A9432F;
+  --color-primary-soft: #F6DFD7;   /* tinted backgrounds for active nav, chips */
+  --color-on-primary: #FFFFFF;
+
+  /* Surfaces */
+  --color-bg: #F7EFE8;             /* page beige */
+  --color-surface: #FFFFFF;        /* cards, navbar */
+  --color-surface-alt: #FBF6F1;    /* inset panels */
+  --color-border: #E7D9CE;
+  --color-border-strong: #D2BFB1;
+
+  /* Text (all pass WCAG AA on beige and white) */
+  --color-text: #2A1E19;
+  --color-text-muted: #66554C;
+  --color-text-faint: #7D6B61;
+
+  /* Status */
+  --color-success: #2D7350;  --color-success-soft: #DDEEE3;
+  --color-warning: #8A5D07;  --color-warning-soft: #F7EACB;
+  --color-danger:  #B3261E;  --color-danger-soft:  #F9DEDB;
+  --color-info:    #2E5B87;  --color-info-soft:    #DCE7F3;
+  --color-neutral: #5C534D;  --color-neutral-soft: #ECE5DF;
+
+  /* Map markers */
+  --marker-place: #C4513A;
+  --marker-hotel: #2E5B87;
+  --marker-guide: #2D7350;
+
+  /* Placeholder image stripes */
+  --ph-a: #EAD9CC;
+  --ph-b: #E2CDBE;
+
+  /* Shape */
+  --radius-card: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(42, 30, 25, .04), 0 8px 24px rgba(42, 30, 25, .06);
+  --shadow-pop: 0 12px 40px rgba(42, 30, 25, .16);
+
+  /* Type */
+  --font-serif: 'Playfair Display', 'Noto Serif Bengali', Georgia, serif;
+  --font-bn-serif: 'Noto Serif Bengali', 'Noto Sans Bengali', Georgia, serif;
+  --font-sans: 'DM Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-bn-sans: 'Noto Sans Bengali', 'DM Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-sm: 14px;
+  --text-base: 16px;
+
+  /* Layout */
+  --container: 1200px;
+  --nav-height: 68px;
+}
+
+/* Dark theme (warm charcoal, avoiding pure black) */
+html[data-theme="dark"] {
+  --color-primary: #E06D56;
+  --color-primary-hover: #C4513A;
+  --color-primary-soft: rgba(224, 109, 86, 0.16);
+  --color-on-primary: #FFFFFF;
+
+  --color-bg: #171412;
+  --color-surface: #211D1A;
+  --color-surface-alt: #2A2521;
+  --color-border: #38312B;
+  --color-border-strong: #4C433B;
+
+  --color-text: #F2EAE3;
+  --color-text-muted: #BFB5AC;
+  --color-text-faint: #948B83;
+
+  --color-success: #5BB985;  --color-success-soft: rgba(91, 185, 133, 0.16);
+  --color-warning: #E3A94B;  --color-warning-soft: rgba(227, 169, 75, 0.16);
+  --color-danger:  #F27D76;  --color-danger-soft:  rgba(242, 125, 118, 0.16);
+  --color-info:    #5CB2CE;  --color-info-soft:    rgba(92, 178, 206, 0.16);
+  --color-neutral: #BFB5AC;  --color-neutral-soft: #2E2823;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, .5);
+}

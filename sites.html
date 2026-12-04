@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Destinations — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- Header -->
+    <section class="hero-editorial" style="padding:var(--space-2xl) 0 var(--space-xl);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="sites.eyebrow">Central Tourism Directory</span>
+        <h1 data-i18n="sites.title">Explore All Destinations in Bangladesh</h1>
+        <p class="lead" style="max-width:720px;" data-i18n="sites.lead">
+          Search across all three primary tourism corridors: pristine coastal waters, mist-clad mountain valleys, and ancient archaeological heritage.
+        </p>
+
+        <!-- Sector Tab Filters -->
+        <div class="row" style="gap:8px; margin-top:20px;">
+          <button class="chip active" data-sector-filter="all" data-i18n="sites.allChip">All Destinations (All Sectors)</button>
+          <button class="chip" data-sector-filter="sea-coastal">🌊 <span data-i18n="nav.sectors.sea">Sea &amp; Coastal</span></button>
+          <button class="chip" data-sector-filter="hill-nature">⛰️ <span data-i18n="nav.sectors.hill">Hill Tracts &amp; Nature</span></button>
+          <button class="chip" data-sector-filter="historical-heritage">🏛️ <span data-i18n="nav.sectors.heritage">Historical &amp; Heritage</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Bar & Results -->
+    <section class="container" style="padding-bottom:var(--space-3xl);">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input type="text" id="destSearchInput" class="input-text" data-i18n-placeholder="sites.searchPlaceholder" placeholder="Search by name, district, or tag..." style="min-width:260px;">
+
+          <select id="divisionSelect" class="input-select">
+            <option value="" data-i18n="common.allDivisions">All Divisions</option>
+            <option value="Barishal">Barishal</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Rangpur">Rangpur</option>
+            <option value="Sylhet">Sylhet</option>
+          </select>
+
+          <select id="budgetSelect" class="input-select">
+            <option value="" data-i18n="common.allBudgets">All Budgets</option>
+            <option value="Budget" data-i18n="common.budgetFriendly">Budget Friendly (৳)</option>
+            <option value="Moderate" data-i18n="common.moderate">Moderate (৳৳)</option>
+            <option value="Luxury" data-i18n="common.luxury">Luxury (৳৳৳)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <select id="sortSelect" class="input-select">
+            <option value="name-asc" data-i18n="sites.sortName">Sort: Name (A to Z)</option>
+            <option value="division-asc" data-i18n="sites.sortDivision">Sort: Division</option>
+            <option value="verified" data-i18n="sites.sortVerified">Verified First</option>
+          </select>
+          <button id="clearAllFiltersBtn" class="btn btn-ghost btn-sm" style="display:none;" data-i18n="common.clearAll">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Result Counter -->
+      <div id="resultsCountLabel" class="small muted" style="font-weight:600; margin-bottom:20px;">
+        Loading destinations...
+      </div>
+
+      <!-- Destination Cards Grid -->
+      <div id="allDestinationsGrid" class="grid-cards">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { DESTINATIONS } from './js/data/destinations.js';
+    import { getFavorites, toggleFavorite } from './js/services/store.js';
+    import { getCurrentUser } from './js/services/auth.js';
+    import { getLanguage, applyDomTranslations, getLocalizedName, localizeDivision, t } from './js/services/i18n.js';
+    import { renderDestinationMedia } from './js/utils/media.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('sites.html');
+      renderFooter();
+      initChatbot();
+
+      const user = getCurrentUser();
+      const favs = getFavorites(user?.email);
+
+      // Read initial URL params
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialQ = urlParams.get('q') || '';
+      const initialSector = urlParams.get('sector') || 'all';
+
+      let state = {
+        query: initialQ,
+        sector: initialSector,
+        division: '',
+        budget: '',
+        sort: 'name-asc'
+      };
+
+      if (initialQ) document.getElementById('destSearchInput').value = initialQ;
+
+      // Update active sector chip
+      const updateSectorChips = () => {
+        document.querySelectorAll('[data-sector-filter]').forEach(chip => {
+          chip.classList.toggle('active', chip.getAttribute('data-sector-filter') === state.sector);
+        });
+      };
+      updateSectorChips();
+
+      const render = () => {
+        const lang = getLanguage();
+        applyDomTranslations(lang);
+        let list = DESTINATIONS.filter(d => {
+          if (state.sector !== 'all' && d.sector !== state.sector) return false;
+          if (state.division && d.division.toLowerCase() !== state.division.toLowerCase()) return false;
+          if (state.budget && d.budgetTier.toLowerCase() !== state.budget.toLowerCase()) return false;
+          if (state.query) {
+            const q = state.query.toLowerCase();
+            const matchName = d.name.toLowerCase().includes(q) || (d.nameBn && d.nameBn.includes(q));
+            const matchLoc = d.district.toLowerCase().includes(q) || d.division.toLowerCase().includes(q);
+            const matchKw = d.searchKeywords && d.searchKeywords.some(kw => kw.toLowerCase().includes(q));
+            const matchSumm = d.summary.toLowerCase().includes(q);
+            if (!matchName && !matchLoc && !matchKw && !matchSumm) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+        else if (state.sort === 'division-asc') list.sort((a, b) => a.division.localeCompare(b.division));
+        else if (state.sort === 'verified') list.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
+
+        const grid = document.getElementById('allDestinationsGrid');
+        const countLabel = document.getElementById('resultsCountLabel');
+        const clearBtn = document.getElementById('clearAllFiltersBtn');
+
+        countLabel.textContent = lang === 'bn'
+          ? `বাংলাদেশের মোট ${DESTINATIONS.length}টি গন্তব্যের মধ্যে ${list.length}টি দেখানো হচ্ছে`
+          : `Showing ${list.length} of ${DESTINATIONS.length} total destinations across Bangladesh`;
+        clearBtn.style.display = (state.query || state.sector !== 'all' || state.division || state.budget) ? 'inline-flex' : 'none';
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="card card-pad center" style="grid-column: 1 / -1; padding: 48px;">
+              <h3>${t('sites.emptyTitle', lang)}</h3>
+              <p class="muted">${t('sites.emptyDesc', lang)}</p>
+              <button id="resetAllBtn" class="btn btn-primary btn-sm" style="margin-top:12px;">${t('common.resetFilters', lang)}</button>
+            </div>
+          `;
+          document.getElementById('resetAllBtn')?.addEventListener('click', resetAll);
+          return;
+        }
+
+        grid.innerHTML = list.map(dest => {
+          const isFav = favs.includes(dest.id);
+          const sectorTag = dest.sector === 'sea-coastal' ? 'sea' : dest.sector === 'hill-nature' ? 'hill' : 'heritage';
+          const title = getLocalizedName(dest, lang);
+
+          return `
+            <div class="card dest-card">
+              <div class="dest-card-media">
+                ${renderDestinationMedia(dest, title, lang, { lazy: true })}
+                <div class="dest-card-badges">
+                  <span class="badge badge-${sectorTag}">${dest.subcategory}</span>
+                  ${dest.verified ? `<span class="badge badge-verified">✓ ${t('common.verified', lang)}</span>` : ''}
+                </div>
+                <button class="dest-fav-btn ${isFav ? 'active' : ''}" data-fav="${dest.id}" title="${t('common.saveFavorite', lang)}" aria-label="${t('common.saveFavorite', lang)}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+              </div>
+              <div class="dest-card-body">
+                <div class="dest-card-location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  ${dest.district}, ${localizeDivision(dest.division, lang)}
+                </div>
+                <h3 class="dest-card-title"><a href="destination-detail.html?id=${dest.id}">${title}</a></h3>
+                <p class="dest-card-summary">${dest.summary}</p>
+                <div class="dest-card-footer">
+                  <span class="dest-budget-pill">⏱️ ${dest.bestTime.split('(')[0]}</span>
+                  <a href="destination-detail.html?id=${dest.id}" class="btn btn-outline btn-sm">${t('common.details', lang)} &rarr;</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      window.addEventListener('wh:langchange', render);
+
+      const resetAll = () => {
+        state.query = '';
+        state.sector = 'all';
+        state.division = '';
+        state.budget = '';
+        document.getElementById('destSearchInput').value = '';
+        document.getElementById('divisionSelect').value = '';
+        document.getElementById('budgetSelect').value = '';
+        updateSectorChips();
+        render();
+      };
+
+      // Listeners
+      document.getElementById('destSearchInput').addEventListener('input', (e) => {
+        state.query = e.target.value.trim();
+        render();
+      });
+
+      document.getElementById('divisionSelect').addEventListener('change', (e) => {
+        state.division = e.target.value;
+        render();
+      });
+
+      document.getElementById('budgetSelect').addEventListener('change', (e) => {
+        state.budget = e.target.value;
+        render();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+
+      document.getElementById('clearAllFiltersBtn').addEventListener('click', resetAll);
+
+      document.querySelectorAll('[data-sector-filter]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.sector = chip.getAttribute('data-sector-filter');
+          updateSectorChips();
+          render();
+        });
+      });
+
+      // Wishlist delegation
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fav]');
+        if (btn) {
+          const destId = btn.getAttribute('data-fav');
+          const result = toggleFavorite(user?.email, destId);
+          btn.classList.toggle('active', result.isFavorite);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', result.isFavorite ? 'currentColor' : 'none');
+        }
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Heritage Ethics — Wander &amp; Heritage</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="container section" style="max-width: 900px; padding-top: var(--space-xl);">
+    <div style="margin-bottom: var(--space-2xl);">
+      <span class="eyebrow" data-i18n="about.eyebrow">Our Mission &amp; Purpose</span>
+      <h1 data-i18n="about.title">Preserving &amp; Celebrating the Heritage of Bangladesh</h1>
+      <p class="lead" data-i18n="about.lead">
+        Wander &amp; Heritage is built to bridge the gap between discerning travelers, verified academic researchers, and grassroots local guides across all corners of Bangladesh.
+      </p>
+    </div>
+
+    <div class="stack" style="gap: var(--space-2xl);">
+      <!-- Three Sectors Concept Card -->
+      <div class="card card-pad">
+        <h2 style="margin-bottom:14px;" data-i18n="about.corridorsTitle">The Three Primary Tourism Corridors</h2>
+        <p>
+          Bangladesh possesses an extraordinary range of ecological and cultural treasures that extend far beyond conventional tourism itineraries:
+        </p>
+        <div class="grid-3" style="gap:16px; margin-top:16px;">
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--sector-sea); display:block; margin-bottom:6px;">🌊 Sea &amp; Coastal</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              120 km of golden sand at Cox's Bazar, the fragile coral ecosystem of Saint Martin's, and the dual sunrise/sunset vistas of Kuakata.
+            </p>
+          </div>
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--sector-hill); display:block; margin-bottom:6px;">⛰️ Hill &amp; Nature</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              Cloud valleys in Sajek, rugged trekking ridges in Bandarban, UNESCO wetland houseboating in Tanguar Haor, and rainforest biodiversity in Lawachara.
+            </p>
+          </div>
+          <div class="card card-pad" style="background:var(--color-surface-alt); padding:16px;">
+            <strong style="color:var(--sector-heritage); display:block; margin-bottom:6px;">🏛️ Historical &amp; Heritage</strong>
+            <p class="small muted" style="margin-bottom:0;">
+              Over two millennia of archaeological civilisations from Pundranagar and Somapura Mahavihara to 15th-century UNESCO Sultanate brick architecture.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ethics & Leave No Trace -->
+      <div id="ethics" class="card card-pad" style="border-left: 5px solid var(--color-accent);">
+        <h2 style="margin-bottom:12px;">Leave No Trace Policy &amp; Site Etiquette</h2>
+        <p>
+          Sustainable tourism is essential to prevent degradation of vulnerable archaeological structures and delicate delta ecosystems:
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+          <li style="display:flex; gap:10px;">
+            <span style="color:var(--color-accent); font-weight:700;">•</span>
+            <div><strong>Do not touch terracotta reliefs:</strong> Terracotta panels at Kantajew and Paharpur are centuries old. Human oils and moisture cause salt efflorescence and flaking.</div>
+          </li>
+          <li style="display:flex; gap:10px;">
+            <span style="color:var(--color-accent); font-weight:700;">•</span>
+            <div><strong>Protect living coral reefs:</strong> Do not step on coral heads, collect dead shells as souvenirs, or patronize illegal wildlife vendors.</div>
+          </li>
+          <li style="display:flex; gap:10px;">
+            <span style="color:var(--color-accent); font-weight:700;">•</span>
+            <div><strong>Respect religious sanctuaries:</strong> Remove shoes before entering sanctums and mosques. Dress modestly covering shoulders and knees.</div>
+          </li>
+          <li style="display:flex; gap:10px;">
+            <span style="color:var(--color-accent); font-weight:700;">•</span>
+            <div><strong>Respect indigenous hill communities:</strong> Always seek consent before photographing tribal elders or homes in the Hill Tracts.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- System Architecture & Production Requirements -->
+      <div id="api" class="card card-pad" style="background:var(--color-surface-alt);">
+        <h2 style="margin-bottom:12px;">Technical Architecture &amp; Integration Boundaries</h2>
+        <p class="small muted" style="line-height:1.7;">
+          Wander &amp; Heritage is built with modular Vanilla JavaScript (ES6+), semantic HTML5, and CSS3 without framework dependencies. The platform clearly defines where client-side local caching operates and where production backend integration is required:
+        </p>
+        <div class="table-responsive" style="margin-top:14px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Client Implementation</th>
+                <th>Production Backend Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Authentication</strong></td>
+                <td>Simulated role session &amp; 4-role switcher</td>
+                <td>OAuth2 / JWT server token issuance &amp; HTTP-only cookies</td>
+              </tr>
+              <tr>
+                <td><strong>Guide &amp; Hotel Bookings</strong></td>
+                <td>Local state store &amp; validation</td>
+                <td>PostgreSQL / MongoDB database &amp; real-time SMS/Email dispatch</td>
+              </tr>
+              <tr>
+                <td><strong>Payment Processing</strong></td>
+                <td>Transparent estimated quote</td>
+                <td>SSLCommerz, bKash, or Stripe payment gateway integration</td>
+              </tr>
+              <tr>
+                <td><strong>AI Tourism Chatbot</strong></td>
+                <td>Local intent engine &amp; multi-turn context</td>
+                <td>Secure server-side proxy to Gemini API (keeps secrets private)</td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Map</strong></td>
+                <td>Geographic Leaflet &amp; OpenStreetMap</td>
+                <td>OpenStreetMap / Mapbox Vector Tiles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Legal & Privacy Notice -->
+      <div id="privacy" class="card card-pad">
+        <h3 style="margin-bottom:8px;">Privacy Notice &amp; Data Rights</h3>
+        <p class="small muted" style="line-height:1.6; margin-bottom:0;">
+          Wander &amp; Heritage respects visitor privacy. Client trip drafts, wishlists, and demo sessions are preserved locally in your browser's storage and never sold to third-party ad networks.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script type="module">
+    import { renderNavbar } from './js/components/navbar.js';
+    import { renderFooter } from './js/components/footer.js';
+    import { initChatbot } from './js/components/chatbot.js';
+    import { getLanguage, applyDomTranslations } from './js/services/i18n.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('about.html');
+      renderFooter();
+      initChatbot();
+      applyDomTranslations(getLanguage());
+      window.addEventListener('wh:langchange', () => applyDomTranslations(getLanguage()));
+    });
+  </script>
+</body>
+</html>
